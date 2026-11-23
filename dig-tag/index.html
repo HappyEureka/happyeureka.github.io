@@ -56,6 +56,26 @@
       font-size: 1.12rem;
       line-height: 1.55;
     }
+    /* a notice box in the manner of a "deprecated" banner: this page stays, the work goes on elsewhere */
+    .lineage {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      max-width: 830px;
+      margin: 1.2rem auto 0;
+      padding: 0.6rem 1rem;
+      border: 1px solid rgba(196, 85, 45, 0.35);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: rgba(244, 166, 92, 0.16);
+      color: rgba(0, 0, 0, 0.78);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      text-align: left;
+    }
+    .lineage i, .lineage svg { color: var(--accent); flex: 0 0 auto; }
+    .lineage a { color: var(--accent-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 0.16em; }
+    .lineage a:hover { color: var(--accent); }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -195,6 +215,10 @@
               <a class="pill" href="#capabilities">Capabilities</a>
               <a class="pill" href="#experiments">Experiments</a>
             </nav>
+            <div class="lineage" role="note">
+              <i class="fas fa-info-circle" aria-hidden="true"></i>
+              <span>DIG-TAG builds on our earlier project, <a href="/dig/">DIG to Heal</a>, and is now developed further as <a href="/tea/">TEA</a>.</span>
+            </div>
           </div>
         </div>
       </div>
