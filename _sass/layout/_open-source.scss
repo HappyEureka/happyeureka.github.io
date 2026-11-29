@@ -1,6 +1,34 @@
 /* ==========================================================================
-   OPEN SOURCE PAGE
+   MISCELLANEOUS PAGE: open source is its first section
    ========================================================================== */
+
+/* A section opens like a section on Research: its name and a rule, both in the link color. The rule is
+   a tint of the name's color; the gray rule is the fallback where color-mix() is not supported. */
+.misc-section + .misc-section {
+  margin-top: 2rem;
+}
+
+.misc-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  border: 0;
+  color: var(--global-link-color);
+  font-family: $monospace;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.misc-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--global-dark-border-color);
+  border-top-color: color-mix(in srgb, currentColor 45%, transparent);
+}
 
 .open-source-page {
   max-width: 920px;
@@ -26,37 +54,62 @@
   text-wrap: pretty;
 }
 
+/* The releases are small cards on one grid: four on a line where the column is wide, two on a
+   narrower one, one on a phone. A card is the name, a line saying what it is, a short description,
+   and the repository link, which sits on the card's bottom edge so the links of a row line up. */
+.misc-section {
+  container-type: inline-size;
+}
+
+.open-source-releases {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+
+@container (min-width: 30rem) {
+  .open-source-releases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 50rem) {
+  .open-source-releases {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .open-source-release {
-  padding: 0.85rem 0;
-  border-top: 1px solid var(--global-border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 0.7rem 0.85rem 0.75rem;
+  border: 1px solid var(--global-dark-border-color);
+  border-radius: 14px;
+  background: var(--global-bg-color);
 }
 
-.open-source-release:last-child {
-  border-bottom: 1px solid var(--global-border-color);
-}
-
-.open-source-release h2 {
-  margin: 0 0 0.3rem;
+.open-source-release h3 {
+  margin: 0;
   color: var(--global-text-color);
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
-/* the one-line tagline sits beside the name, not on its own line */
-.open-source-release h2 span {
-  margin-left: 0.4rem;
+/* what the release is, in a few words, under its name */
+.open-source-release .open-source-tagline {
+  margin: 0.1rem 0 0.45rem;
   color: var(--global-text-color-muted);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0;
+  line-height: 1.35;
 }
 
-.open-source-release-copy > p:not(.open-source-links) {
-  margin: 0 0 0.35rem;
+.open-source-release .open-source-about {
+  margin: 0 0 0.6rem;
   color: var(--global-text-color);
-  font-size: 0.88rem;
-  line-height: 1.62;
+  font-size: 0.82rem;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
@@ -65,7 +118,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0.9rem;
-  margin: 0 !important;
+  margin: auto 0 0 !important;
   font-family: $monospace;
   font-size: 0.74rem !important;
 }
