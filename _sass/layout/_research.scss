@@ -6,6 +6,11 @@
   /* the width of the page's two figures: the illustration and the cards (two cards, the space between
      them and the frame's padding: 19.6 + 4.4 + 19.6 + 2 rem) */
   --research-figure: 45.6rem;
+
+  /* The wash of a frame (the three questions, Application, the healthcare note): the same light blue
+     as the Open-ended block of the illustration, 10% of the link blue. A neutral light gray was used
+     first and read as yellowish on some displays. On the dark theme it is a touch of the text color. */
+  --research-wash: color-mix(in srgb, #1d4f91 10%, var(--global-bg-color));
   max-width: 920px;
   color: var(--global-text-color);
 }
@@ -785,13 +790,13 @@ html[data-theme="dark"] .research-fun-panel--open {
   justify-content: center;
 }
 
-/* a faint wash of the text color inside a neutral border; no wash where color-mix() is missing */
+/* the frame's faint wash (--research-wash) inside a neutral border; no wash where color-mix() is missing */
 .research-cycle-bubble {
   grid-column: 1 / -1;
   grid-row: 1 / 6;
   border: 1px solid var(--global-dark-border-color);
   border-radius: 24px;
-  background: color-mix(in srgb, var(--global-text-color) 3%, transparent);
+  background: var(--research-wash);
 }
 
 /* the page's own background and a neutral border */
@@ -833,7 +838,7 @@ html[data-theme="dark"] .research-fun-panel--open {
   grid-column: 1 / -1;
   grid-row: 9;
   border-radius: 24px;
-  background: color-mix(in srgb, var(--global-text-color) 3%, var(--global-bg-color));
+  background: var(--research-wash);
 }
 
 .research-cycle-node h3 {
@@ -1715,6 +1720,7 @@ html[data-theme="dark"] .rc-app-name--ours {
 }
 
 html[data-theme="dark"] .research-page {
+  --research-wash: color-mix(in srgb, var(--global-text-color) 3%, var(--global-bg-color));
   --rt-def: #3660c2;
   --rt-rep: #2aa654;
   --rt-comp: #905908;
@@ -2050,7 +2056,7 @@ html[data-theme="dark"] .research-work-figure img {
   padding: 0.7rem 1.1rem 0.8rem;
   border: 1px solid var(--global-dark-border-color);
   border-radius: 18px;
-  background: color-mix(in srgb, var(--global-text-color) 3%, transparent);
+  background: var(--research-wash);
 }
 
 @media (max-width: 700px) {
