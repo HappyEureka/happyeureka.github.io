@@ -89,6 +89,20 @@ excerpt: "Definition, representation, and computation of collaboration among int
           setAll(allButton.getAttribute('aria-expanded') !== 'true');
           return;
         }
+        /* a work under an application tile selects that project in the graph above and brings the graph into view */
+        var used = event.target.closest('.rc-app-work');
+        if (used) {
+          var project = box.querySelector('.rc-work[data-node="' + used.getAttribute('data-work') + '"]');
+          if (!project) { return; }
+          setAll(false);
+          set(project, true);
+          if (project.focus) { project.focus({ preventScroll: true }); }
+          /* The jump is immediate, not animated: the note that opens (and the one that closes) changes the height of what
+             lies above the tile, the browser shifts the page to hold the tile still, and an animated scroll started in the
+             same moment can be dropped or land short. */
+          figure.querySelector('.research-cycle-node--works').scrollIntoView({ block: 'start' });
+          return;
+        }
         var pressed = event.target.closest('.rc-work');
         if (!pressed) { return; }
         var wasAlone = pressed.getAttribute('aria-expanded') === 'true' && !box.classList.contains('is-all');

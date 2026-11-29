@@ -10,7 +10,7 @@ work adds to each of those questions and a link to it; a button shows this for e
 
 Application is a set of pictures in two halves (reasoning and communication, embodied): one for each
 task or environment the questions were tried on, its name under the picture, then what it is in a few
-words, then the works that used it, each a link.
+words, then the works that used it; pressing a work selects it in the graph of projects.
 
 The page places the parts with {% include research-works.html card="works" %} and card="app"; the
 script that opens the notes and draws the arrows is in _pages/research.md, the styles in
@@ -150,10 +150,11 @@ def slug(name):
 
 
 def link(name):
-    """The link in a note's head: the work's own page on this site, or its paper."""
+    """The link in a note's head. It reads "Link" for every work, whether it goes to the work's own
+    page on this site or to its paper; the label read out by a screen reader says which."""
     href = LINK[name]
-    label = "Project page" if href.startswith("/") else "Paper"
-    return '<a href="%s" aria-label="%s: %s">%s</a>' % (href, html.escape(plain(name)), label.lower(), label)
+    what = "project page" if href.startswith("/") else "paper"
+    return '<a href="%s" aria-label="Link to the %s %s">Link</a>' % (href, html.escape(plain(name)), what)
 
 
 def dot(point):
@@ -197,6 +198,17 @@ def works():
     return out
 
 
+def used(name):
+    """A work under a tile. A work that stands in the graph of projects is a button that selects it
+    there, exactly as its name in the graph does (the page's script also brings the graph into view),
+    so the tiles do not send the reader off the page. A work that is not in the graph has nowhere to
+    point on the page and keeps the link to its paper."""
+    if name in {work[0] for work in WORKS}:
+        return ('<button type="button" class="rc-app-work" data-work="%s" aria-controls="rc-work-%s">%s</button>'
+                % (slug(name), slug(name), name))
+    return '<a href="%s">%s</a>' % (LINK[name], name)
+
+
 def applications():
     out = ['<div class="research-cycle-apps">']
     for k, (half, tiles) in enumerate(APPS):
@@ -209,8 +221,7 @@ def applications():
             kind = ("existing", "built by others") if name in EXISTING else ("ours", "built by us")
             out.append('      <span class="rc-app-name rc-app-name--%s">%s<span class="screen-reader-text">, %s</span></span>' % (kind[0], name, kind[1]))
             out.append('      <span class="rc-app-about">%s</span>' % html.escape(about))
-            out.append('      <span class="rc-app-works">%s</span>'
-                       % ", ".join('<a href="%s">%s</a>' % (LINK[w], w) for w in works))
+            out.append('      <span class="rc-app-works">%s</span>' % ", ".join(used(w) for w in works))
             out.append('    </li>')
         out.append('  </ul>')
     out.append('</div>')

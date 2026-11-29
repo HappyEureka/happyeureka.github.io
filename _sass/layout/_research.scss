@@ -826,9 +826,12 @@ html[data-theme="dark"] .research-fun-panel--open {
   grid-row: 4;
 }
 
+/* (the top margin for scrolling keeps the card clear of the fixed header when a tile's work brings
+   it into view) */
 .research-cycle-node--works {
   grid-column: 1 / -1;
   grid-row: 7;
+  scroll-margin-top: 4.6rem;
 }
 
 /* Application wears the same faint wash as the bubble, so the top and bottom layers read as a pair
@@ -864,18 +867,20 @@ html[data-theme="dark"] .research-fun-panel--open {
    ink blue, the words in that blue (on the dark background a wash of the link color with light
    text). Where the figure is wide the themes stand in one chip, a dot between them; where a card is
    too narrow for that line, each theme is a chip of its own and the chips wrap. */
+/* (the chip's colors are opaque, mixed with the page's background, so a chip looks the same on a
+   white card and on a washed frame) */
 @mixin rc-chip {
-  border: 1px solid rgba($ink-blue, 0.32);
+  border: 1px solid mix($ink-blue, #fff, 32%);
   border-radius: 4px;
-  background: rgba($ink-blue, 0.07);
+  background: mix($ink-blue, #fff, 7%);
   color: $ink-blue;
 }
 
 @mixin rc-chip-dark {
   border-color: var(--global-dark-border-color);
-  border-color: color-mix(in srgb, var(--global-link-color) 40%, transparent);
+  border-color: color-mix(in srgb, var(--global-link-color) 40%, var(--global-bg-color));
   background: var(--global-code-background-color);
-  background: color-mix(in srgb, var(--global-link-color) 12%, transparent);
+  background: color-mix(in srgb, var(--global-link-color) 12%, var(--global-bg-color));
   color: var(--global-text-color);
 }
 
@@ -1433,10 +1438,44 @@ html[data-theme="dark"] .rc-app-name--ours {
   line-height: 1.4;
 }
 
-.rc-app-works a {
+/* A work under a tile looks like a link. It is a button where the work stands in the graph of
+   projects (pressing it selects the project there), and a real link to the paper where it does not. */
+.rc-app-works a,
+.rc-app-work {
   color: var(--global-link-color);
   text-decoration: underline;
   text-underline-offset: 0.16em;
+}
+
+.rc-app-work {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rc-app-work sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.rc-app-work:hover {
+  text-decoration-thickness: 2px;
+}
+
+.rc-app-work:focus-visible {
+  outline: 2px solid var(--global-link-color);
+  outline-offset: 2px;
+}
+
+/* without scripts the buttons can do nothing, so they read as plain names */
+.no-js .rc-app-work {
+  color: inherit;
+  text-decoration: none;
+  cursor: default;
 }
 
 /* side by side: the two halves share the same two rows (subgrid), so a row of tiles is level across
@@ -1927,6 +1966,40 @@ html[data-theme="dark"] .research-work-venue {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   white-space: nowrap;
+}
+
+/* The page's head: the Google Scholar line and, at the right end of the same line, a key to the two
+   tags of an entry. The key is just the two tags naming themselves, "Venue" in the venue's chip and
+   "Project name" in the outlined tag; a sentence explaining them was tried and read as over-explaining.
+   The key drops under the line where there is no room beside it. */
+.projects-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  margin: 0 0 0.8rem;
+}
+
+.projects-head .projects-scholar {
+  margin: 0 !important;
+}
+
+.research-page .projects-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+  margin: 0;
+  color: var(--global-text-color-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+/* the two sample tags are set in the monospace of the real ones */
+.projects-key .research-work-venue,
+.projects-key .research-work-acronym {
+  font-family: $monospace;
 }
 
 /* a heading-weight line in the text color; "Google Scholar" is an ordinary link */
