@@ -58,6 +58,17 @@
       color: rgba(0,0,0,0.68);
     }
     .card.rounded { border-radius: 8px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    /* the five-minute video under the title: framed like the cards, the poster shown until it is played */
+    .teaser-video {
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      line-height: 0;
+    }
+    .teaser-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .teaser-caption { margin-top: 0.7rem; font-size: 0.98rem; color: rgba(0,0,0,0.62); }
     .finding-card {
       height: 100%;
       border: 1px solid rgba(37,99,235,0.15);
@@ -249,6 +260,19 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- TEASER VIDEO -->
+  <section class="section" id="video" style="padding-bottom: 1rem;">
+    <div class="container is-max-desktop">
+      <div class="teaser-video">
+        <video controls playsinline preload="metadata" poster="figs/coop2-in-5-minutes-poster.jpg">
+          <source src="figs/coop2-in-5-minutes.mp4" type="video/mp4" />
+          Your browser does not play this video. <a href="figs/coop2-in-5-minutes.mp4">Download it</a> instead.
+        </video>
+      </div>
+      <p class="teaser-caption has-text-centered">COOP<sup>2</sup> in five minutes</p>
     </div>
   </section>
 
