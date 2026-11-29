@@ -24,3 +24,73 @@
   margin: 0 0.25em 0 0.6em;
   font-weight: 700;
 }
+
+/* Education, teaching and service are lists of labelled rows. A label takes the link color, the
+   page's one accent; sizes follow the page's text. In service the label stands in a first column
+   with what it covers beside it; education and teaching, grouped by school, put the school on a
+   line of its own (see .about-rows--stacked below). On a narrow screen every label sits above its
+   lines. */
+.about-rows {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 0.55rem 1.6rem;
+  margin: 0.7rem 0 1.3rem;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.about-rows dt {
+  margin: 0;
+  color: var(--global-link-color);
+  font-size: inherit;
+  font-weight: 650;
+}
+
+.about-rows dd {
+  margin: 0;
+  font-size: inherit;
+}
+
+/* a row that ends in its time: the text on the left, the time against the right edge, never broken */
+.about-rows .about-split {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.about-when {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* a row with several lines, such as the courses taught at one place */
+.about-rows dd > div + div {
+  margin-top: 0.2rem;
+}
+
+/* A section grouped by school (education, teaching): the school stands on a line of its own and what
+   was done there follows under it, across the full width. */
+.about-rows--stacked {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.15rem;
+}
+
+.about-rows--stacked dd {
+  margin-bottom: 0.65rem;
+}
+
+.about-rows--stacked dd:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .about-rows {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.1rem;
+  }
+
+  .about-rows dd {
+    margin-bottom: 0.6rem;
+  }
+}

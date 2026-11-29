@@ -13,23 +13,45 @@ I am a Ph.D. student in Electrical and Computer Engineering at [Carnegie Mellon 
 
 **Research Interests.** I am curious about collaboration among intelligent decision-making entities: what *defines* it, how to *represent* it, and what becomes *computationally* possible once it is represented, and at what cost. I am especially interested in how collaboration policy shapes teamwork among AI agents, and what behavior emerges under partially defined or open-ended policies. I approach collaboration by looking at how it unfolds as agents interact, tasks are transformed, interdependencies emerge, and individual contributions become collectively consequential.
 
-<p class="about-keywords" aria-label="Keywords"><span>Collaborative intelligence</span> <span>Emergent cooperation</span> <span>LLM-based multi-agent systems</span> <span>Decentralized agents</span></p>
+<p class="about-keywords" aria-label="Keywords"><span>Collaborative intelligence</span> <span>Emergent collaboration</span> <span>LLM-based multi-agent systems</span> <span>Decentralized agents</span></p>
 
 ## Education
 
-- **Ph.D. Student**: Electrical and Computer Engineering, CMU (2025–Present)
-- **M.S.**: Artificial Intelligence Engineering, Electrical and Computer Engineering, CMU (2024)
-- **B.S.**: Computer Engineering and Computer Science, WashU (2023)
+<dl class="about-rows about-rows--stacked">
+  <dt>Carnegie Mellon University</dt>
+  <dd>
+    <div class="about-split"><span>Ph.D. student in Electrical and Computer Engineering</span><span class="about-when">2025–Present</span></div>
+    <div class="about-split"><span>M.S. in Artificial Intelligence Engineering, Electrical and Computer Engineering</span><span class="about-when">2024</span></div>
+  </dd>
+  <dt>Washington University in St. Louis</dt>
+  <dd>
+    <div class="about-split"><span>B.S. in Computer Engineering and Computer Science</span><span class="about-when">2023</span></div>
+  </dd>
+</dl>
 
 ## Teaching Experience
 
 I really enjoy working with students. I've been a TA for a mix of undergrad and grad courses in systems and machine learning.
 
-- **Carnegie Mellon University**
-  - *18-613: Foundations of Computer Systems* — Spring 2025
-  - *18-661: Introduction to Machine Learning* — Spring 2024 and Spring 2026
+<dl class="about-rows about-rows--stacked">
+  <dt>Carnegie Mellon University</dt>
+  <dd>
+    <div class="about-split"><span><em>18-613: Foundations of Computer Systems</em></span><span class="about-when">SP25</span></div>
+    <div class="about-split"><span><em>18-661: Introduction to Machine Learning</em></span><span class="about-when">SP24/SP26</span></div>
+  </dd>
+  <dt>Washington University in St. Louis</dt>
+  <dd>
+    <div class="about-split"><span><em>CSE 422: Operating Systems and Organization</em></span><span class="about-when">FA22/SP23</span></div>
+    <div class="about-split"><span><em>CSE 361: Introduction to System Software</em></span><span class="about-when">SP22</span></div>
+    <div class="about-split"><span><em>CSE 132: Introduction to Computer Engineering</em></span><span class="about-when">SP21</span></div>
+  </dd>
+</dl>
 
-- **Washington University in St. Louis**
-  - *CSE 422: Operating Systems and Organization* — Fall 2022 and Spring 2023
-  - *CSE 361: Introduction to System Software* — Spring 2022
-  - *CSE 132: Introduction to Computer Engineering* — Spring 2021
+## Academic Service
+
+<dl class="about-rows">
+  <dt>Conference reviewer</dt>
+  <dd>ICLR27, AAAI27, NeurIPS26 E&amp;D, ICML26, NeurIPS25 workshops (<a href="https://sites.google.com/view/law-2025">LAW</a>, <a href="https://sea-workshop.github.io/">SEA</a>)</dd>
+  <dt>Journal reviewer</dt>
+  <dd>TMLR26, ACM Transactions on Autonomous and Adaptive Systems (TAAS25), IEEE Journal on Selected Areas in Communications (JSAC25)</dd>
+</dl>
