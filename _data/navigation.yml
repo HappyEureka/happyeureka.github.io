@@ -19,8 +19,10 @@ main:
   - title: "Publications"
     url: /publications/
 
-  - title: "Miscellaneous"
-    url: /misc/
+  # Miscellaneous is hidden from the menu until it has more than the open-source section; the page
+  # itself is still at /misc/ (and /open-source/ still redirects to it). Uncomment to show it again.
+  # - title: "Miscellaneous"
+  #   url: /misc/
 
   # - title: "Talks"
   #   url: /talks/    
