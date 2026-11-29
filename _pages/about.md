@@ -36,8 +36,8 @@ I really enjoy working with students. I've been a TA for a mix of undergrad and 
 <dl class="about-rows about-rows--stacked">
   <dt>Carnegie Mellon University</dt>
   <dd>
-    <div class="about-split"><span><em>18-613: Foundations of Computer Systems</em></span><span class="about-when">SP25</span></div>
     <div class="about-split"><span><em>18-661: Introduction to Machine Learning</em></span><span class="about-when">SP24/SP26</span></div>
+    <div class="about-split"><span><em>18-613: Foundations of Computer Systems</em></span><span class="about-when">SP25</span></div>
   </dd>
   <dt>Washington University in St. Louis</dt>
   <dd>
