@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Six steps in three stages, an agent on each: three first steps, two that each merge two of them, and a last one that merges those two">
+<rect width="360" height="240" fill="#fff"/>
+<path d="M119 14 V226" stroke="#b3b8bd" stroke-width="1.2" stroke-dasharray="4 5"/>
+<path d="M241 14 V226" stroke="#b3b8bd" stroke-width="1.2" stroke-dasharray="4 5"/>
+<path d="M85.0 52.3 L152.0 79.7" fill="none" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M152.0 79.7 L145.0 80.5" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M152.0 79.7 L147.6 74.3" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M85.0 115.7 L152.0 88.3" fill="none" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M152.0 88.3 L147.6 93.7" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M152.0 88.3 L145.0 87.5" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M85.0 124.3 L152.0 151.7" fill="none" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M152.0 151.7 L145.0 152.5" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M152.0 151.7 L147.6 146.3" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M85.0 187.7 L152.0 160.3" fill="none" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M152.0 160.3 L147.6 165.7" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M152.0 160.3 L145.0 159.5" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M207.0 88.3 L274.0 115.7" fill="none" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M274.0 115.7 L267.0 116.5" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M274.0 115.7 L269.6 110.3" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M207.0 151.7 L274.0 124.3" fill="none" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M274.0 124.3 L269.6 129.7" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M274.0 124.3 L267.0 123.5" stroke="#1d4f91" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="35" y="25" width="46" height="46" rx="9" fill="#f6f7f8" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="58.0" cy="48.0" r="14" fill="#fff" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="53.5" cy="46.0" r="1.8" fill="#43474b"/>
+<circle cx="62.5" cy="46.0" r="1.8" fill="#43474b"/>
+<rect x="35" y="97" width="46" height="46" rx="9" fill="#f6f7f8" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="58.0" cy="120.0" r="14" fill="#fff" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="53.5" cy="118.0" r="1.8" fill="#43474b"/>
+<circle cx="62.5" cy="118.0" r="1.8" fill="#43474b"/>
+<rect x="35" y="169" width="46" height="46" rx="9" fill="#f6f7f8" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="58.0" cy="192.0" r="14" fill="#fff" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="53.5" cy="190.0" r="1.8" fill="#43474b"/>
+<circle cx="62.5" cy="190.0" r="1.8" fill="#43474b"/>
+<rect x="157" y="61" width="46" height="46" rx="9" fill="#f6f7f8" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="180.0" cy="84.0" r="14" fill="#fff" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="175.5" cy="82.0" r="1.8" fill="#43474b"/>
+<circle cx="184.5" cy="82.0" r="1.8" fill="#43474b"/>
+<rect x="157" y="133" width="46" height="46" rx="9" fill="#f6f7f8" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="180.0" cy="156.0" r="14" fill="#fff" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="175.5" cy="154.0" r="1.8" fill="#43474b"/>
+<circle cx="184.5" cy="154.0" r="1.8" fill="#43474b"/>
+<rect x="279" y="97" width="46" height="46" rx="9" fill="#f6f7f8" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="302.0" cy="120.0" r="14" fill="#fff" stroke="#43474b" stroke-width="1.6"/>
+<circle cx="297.5" cy="118.0" r="1.8" fill="#43474b"/>
+<circle cx="306.5" cy="118.0" r="1.8" fill="#43474b"/>
+</svg>

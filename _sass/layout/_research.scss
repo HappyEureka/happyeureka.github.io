@@ -3,6 +3,9 @@
    ========================================================================== */
 
 .research-page {
+  /* the width of the page's two figures: the illustration and the cards (two cards, the space between
+     them and the frame's padding: 19.6 + 4.4 + 19.6 + 2 rem) */
+  --research-figure: 45.6rem;
   max-width: 920px;
   color: var(--global-text-color);
 }
@@ -29,18 +32,36 @@
 }
 
 .research-summary {
-  /* full width like the paragraph and essays below; never a lone last word */
+  /* the page's ordinary text, as a paragraph on About: same size, weight and leading; never a lone
+     last word */
   text-wrap: pretty;
   margin: 0 0 0.85rem !important;
   color: var(--global-text-color);
-  font-size: clamp(1rem, 1.45vw, 1.15rem) !important;
-  font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: -0.012em;
+  font-size: 1rem !important;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+/* a key term in the summary or the lead: a step heavier than the text, not the theme's full bold */
+.research-summary strong {
+  font-weight: 650;
+}
+
+/* the paragraph that opens Research Interests, between the section's name and its figure: the same
+   text as the summary above */
+.research-page .research-interests-lead {
+  margin: 0.8rem 0 0 !important;
 }
 
 .research-section {
   margin: 0 0 2.75rem;
+}
+
+/* The last section of the Research page ends the page: the theme already leaves its own space above
+   the footer, as on the other pages, so the section adds none. */
+.research-page > .research-section:last-child {
+  margin-bottom: 0;
 }
 
 .research-page .research-directions .research-divider {
@@ -48,9 +69,11 @@
 }
 
 /* ---- Illustrations (see _includes/research-fun.html) --------------------------------------------
-   One framed block, narrower than the text column. Row one: tasks, agents, environment. Under the
-   agents, a brace opens onto row two: one animated figure per collaboration policy. Row two is narrower
-   than row one (--rf-cases), so it reads as three cases of "Agent interaction". The time axis at the
+   One framed block, as wide as the figure of cards under Research Interests (--research-figure), with
+   a caption under it. Row one: tasks, agents, environment. Under the
+   agents, a brace opens onto row two: one animated figure per collaboration policy. Row two is clearly
+   smaller than row one (--rf-cases: its figures and their names), so it reads as three cases of
+   "Agent interaction" and not as a second row of equals. The time axis at the
    bottom holds three rounds and is the playhead. Agents are round faces, tasks are cards, teal marks
    what is new or emergent. */
 .research-fun {
@@ -59,9 +82,9 @@
      one value sets the tempo. */
   --rf-round: 0.85s;
   --rf-loop: calc(var(--rf-round) * 3);
-  --rf-cases: 76%;
-  max-width: 40rem;
-  margin: -1.2rem auto 2rem;
+  --rf-cases: 64%;
+  max-width: var(--research-figure);
+  margin: -1.2rem auto 0.7rem;
   padding: 0.9rem 1.2rem 0.8rem;
   border: 1px solid var(--global-dark-border-color);
   border-radius: 12px;
@@ -69,6 +92,20 @@
 
 .research-fun-defs {
   position: absolute;
+}
+
+/* the caption: as wide as the block, in smaller text, its first sentence a step heavier */
+.research-page .research-fun-caption {
+  max-width: var(--research-figure);
+  margin: 0 auto 2rem !important;
+  color: var(--global-text-color);
+  font-size: 0.82rem !important;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.research-fun-caption strong {
+  font-weight: 650;
 }
 
 .research-fun-kicker {
@@ -178,12 +215,55 @@
 .research-fun-policies {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 1.2rem;
-  align-items: start;
+  column-gap: 0.6rem;
+  align-items: stretch;
   width: var(--rf-cases);
   margin: 0.2rem auto 0;
 }
 
+
+/* Each policy stands on a block of its own color, so the three read as three separate, parallel
+   cases: neutral for fully defined (the color of a defined link), a warm amber for partially defined,
+   the link blue for open-ended (the color of an emerged link). A block is a faint wash of its color
+   inside a thin border of it; where color-mix() is missing it is a plain bordered block. */
+.research-fun-panel {
+  --rf-hue: var(--global-text-color);
+  --rf-wash: 6%;
+  padding: 0.4rem 0.4rem 0.45rem;
+  border: 1px solid var(--global-dark-border-color);
+  border-color: color-mix(in srgb, var(--rf-hue) 32%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rf-hue) var(--rf-wash), transparent);
+}
+
+.research-fun-panel--partial {
+  --rf-hue: #c06f1d;
+  --rf-wash: 10%;
+}
+
+.research-fun-panel--open {
+  --rf-hue: #1d4f91;
+  --rf-wash: 10%;
+}
+
+html[data-theme="dark"] .research-fun-panel--partial {
+  --rf-hue: #c98a2e;
+  --rf-wash: 15%;
+}
+
+html[data-theme="dark"] .research-fun-panel--open {
+  --rf-hue: var(--global-link-color);
+  --rf-wash: 14%;
+}
+
+/* a second name for a policy, under the first */
+.research-fun-panel .rf-also {
+  display: block;
+  color: var(--global-text-color-muted);
+  font-size: 0.62rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
 
 .research-fun-panel svg {
   display: block;
@@ -195,7 +275,7 @@
 .research-fun-panel p {
   margin: 0.2rem 0 0 !important;
   color: var(--global-text-color);
-  font-size: 0.74rem !important;
+  font-size: 0.68rem !important;
   font-weight: 600;
   line-height: 1.35;
   text-align: center;
@@ -299,19 +379,6 @@
   line-height: 21px;
 }
 
-/* a tick where each round starts */
-.rf-bound {
-  position: absolute;
-  top: -5px;
-  width: 1.5px;
-  height: 11.5px;
-  background: var(--global-text-color);
-}
-
-.rf-bound--1 { left: 0; }
-.rf-bound--2 { left: 33.333%; }
-.rf-bound--3 { left: 66.667%; }
-
 /* elapsed time, with a marker at "now"; shown only when motion is allowed */
 .research-fun-time-axis i {
   display: none;
@@ -336,18 +403,26 @@
 }
 
 /* the key: solid links and dashed links */
+/* row two and, in the margin to its right, the legend: its two entries one above the other, level
+   with the middle of the policy blocks */
+.research-fun-cases {
+  position: relative;
+}
+
 .research-fun-legend {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + var(--rf-cases) / 2 + 0.7rem);
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 1.6rem;
-  margin-top: 0.35rem;
+  flex-direction: column;
+  gap: 0.35rem;
+  transform: translateY(-50%);
 }
 
 .research-fun-legend p {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   margin: 0 !important;
   color: var(--global-text-color-muted);
   font-size: 0.72rem !important;
@@ -355,8 +430,8 @@
 }
 
 .research-fun-legend svg {
-  flex: 0 0 2.3rem;
-  width: 2.3rem;
+  flex: 0 0 1.9rem;
+  width: 1.9rem;
   height: auto;
   overflow: visible;
 }
@@ -683,48 +758,94 @@
   to { left: 86%; }
 }
 
-/* Triangle: Definition at the apex, Representation and Computation at the base, a two-way arrow on each side. */
+/* The figure, in three layers. On top, the three questions: Definition, Representation and
+   Computation, each a card with its themes and its question, forming a triangle inside one large
+   rounded frame, the bubble. In the middle, the works: one graph of what builds on what, a mark over
+   a work for each question it speaks to. At the bottom, Application: its themes, its question and
+   pictures of what the questions were tried on. Each of the three question cards has a mark of its
+   own shape and color beside its name; the marks are the figure's only color. Every relation runs both ways and is drawn as two
+   parallel one-way arrows: along each side of the triangle, and between one layer and the next. On
+   a narrow figure the three cards stand in one column, a pair of arrows between each two neighbours
+   and a pair bending round the side between Definition and Computation; the bubble still holds the
+   three. */
 .research-cycle {
   display: block;
   width: 100%;
-  max-width: 34rem;
-  margin: 1rem auto 0;
+  margin: 1.1rem auto 0;
+  container-type: inline-size;
 }
 
+/* The outer columns and the first and fifth rows are the bubble's padding: the bubble spans them and
+   the three cards inside it do not. */
 .research-cycle-diagram {
+  --pad: 1rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr);
-  grid-template-rows: auto 3.4rem auto;
-  align-items: center;
+  grid-template-columns: var(--pad) minmax(0, 19.6rem) 4.4rem minmax(0, 19.6rem) var(--pad);
+  grid-template-rows: var(--pad) auto 3.2rem auto var(--pad) 2.4rem auto 2.4rem auto;
+  justify-content: center;
 }
 
+/* a faint wash of the text color inside a neutral border; no wash where color-mix() is missing */
+.research-cycle-bubble {
+  grid-column: 1 / -1;
+  grid-row: 1 / 6;
+  border: 1px solid var(--global-dark-border-color);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--global-text-color) 3%, transparent);
+}
+
+/* the page's own background and a neutral border */
 .research-cycle-node {
-  padding: 0.3rem 0.4rem;
+  padding: 0.7rem 0.9rem 0.65rem;
+  border: 1px solid var(--global-dark-border-color);
+  border-radius: 14px;
+  background: var(--global-bg-color);
   text-align: center;
 }
 
 .research-cycle-node--definition {
-  grid-column: 1 / -1;
-  grid-row: 1;
+  grid-column: 2 / 5;
+  grid-row: 2;
   justify-self: center;
-  max-width: 15rem;
+  width: 100%;
+  max-width: 19.6rem;
 }
 
 .research-cycle-node--representation {
-  grid-column: 1;
-  grid-row: 3;
+  grid-column: 2;
+  grid-row: 4;
 }
 
 .research-cycle-node--computation {
-  grid-column: 3;
-  grid-row: 3;
+  grid-column: 4;
+  grid-row: 4;
+}
+
+.research-cycle-node--works {
+  grid-column: 1 / -1;
+  grid-row: 7;
+}
+
+/* Application wears the same faint wash as the bubble, so the top and bottom layers read as a pair
+   and the white Projects card between them stands apart; it has the bubble's corners too. Its
+   pictures keep their white frames. */
+.research-cycle-node--application {
+  grid-column: 1 / -1;
+  grid-row: 9;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--global-text-color) 3%, var(--global-bg-color));
 }
 
 .research-cycle-node h3 {
-  margin: 0 0 0.3rem;
-  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
   font-weight: 650;
   letter-spacing: 0.01em;
+  line-height: 1.3;
 }
 
 .research-cycle-node p {
@@ -734,14 +855,787 @@
   line-height: 1.5;
 }
 
-.research-cycle-node .research-cycle-theme {
-  margin-bottom: 0;
-  color: var(--global-text-color);
-  font-size: 0.64rem;
-  letter-spacing: 0.025em;
+/* A card's themes wear the chip a venue wears on Publications: a faint wash and a thin border of the
+   ink blue, the words in that blue (on the dark background a wash of the link color with light
+   text). Where the figure is wide the themes stand in one chip, a dot between them; where a card is
+   too narrow for that line, each theme is a chip of its own and the chips wrap. */
+@mixin rc-chip {
+  border: 1px solid rgba($ink-blue, 0.32);
+  border-radius: 4px;
+  background: rgba($ink-blue, 0.07);
+  color: $ink-blue;
 }
 
-/* a two-way arrow: a hairline with a chevron at each end */
+@mixin rc-chip-dark {
+  border-color: var(--global-dark-border-color);
+  border-color: color-mix(in srgb, var(--global-link-color) 40%, transparent);
+  background: var(--global-code-background-color);
+  background: color-mix(in srgb, var(--global-link-color) 12%, transparent);
+  color: var(--global-text-color);
+}
+
+.research-cycle-node .research-cycle-theme {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.3rem;
+  margin-bottom: 0;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+}
+
+.research-cycle-theme span {
+  padding: 0.04rem 0.45rem;
+  white-space: nowrap;
+  @include rc-chip;
+}
+
+.research-cycle-theme span::first-letter {
+  text-transform: uppercase;
+}
+
+html[data-theme="dark"] .research-cycle-theme span {
+  @include rc-chip-dark;
+}
+
+@container (min-width: 46rem) {
+  .research-cycle-node .research-cycle-theme {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 0.04rem 0.5rem;
+    @include rc-chip;
+  }
+
+  html[data-theme="dark"] .research-cycle-node .research-cycle-theme {
+    @include rc-chip-dark;
+  }
+
+  .research-cycle-theme span,
+  html[data-theme="dark"] .research-cycle-theme span {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .research-cycle-theme span::first-letter {
+    text-transform: none;
+  }
+
+  .research-cycle-theme span + span::before {
+    content: "\00B7";
+    margin: 0 0.4em;
+  }
+}
+
+.research-cycle-node .research-cycle-question {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* The works (see _includes/research-works.html, written by _tools/research_works.py): one graph of
+   what builds on what, read from left to right: a column for each step, an arrow from a work to
+   each work that builds on it. A work is its name, underlined in the link color like any link on the
+   page, under the marks of the questions it speaks to. Every work stands to the right of what it
+   builds on. The generator places each work on a grid of quarter lines; the page's script draws the arrows from where the names actually stand, so they
+   follow the font and the width. A name is a button: pressing it shows, under the graph, what the
+   work adds to each of its questions and a link to it; pressing it again hides that. A button in
+   the card's head shows this for every work at once. */
+.research-cycle-works {
+  margin-top: 0.7rem;
+  text-align: center;
+}
+
+.rc-names {
+  font-size: 0;
+}
+
+.rc-graph {
+  --rc-layout: wide;
+  position: relative;
+  display: inline-grid;
+  grid-auto-rows: 0.56rem;
+  column-gap: 3.4rem;
+  align-items: center;
+  justify-items: start;
+}
+
+.rc-edges {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rc-edges path {
+  fill: none;
+  stroke: var(--global-text-color);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* a work stands where the generator put it: --c and --r on the wide figure, --cn and --rn on the
+   narrow one */
+.rc-work {
+  grid-column: var(--c);
+  grid-row: var(--r) / span 4;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--global-link-color);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* the marks of the questions a work speaks to, over its name */
+.rc-dots {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 0.6rem;
+  margin-bottom: 1px;
+}
+
+.rc-dots .rt-dot {
+  --m: 0.48rem;
+}
+
+.rc-name {
+  border-radius: 3px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.rc-name sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.rc-work:hover .rc-name,
+.rc-work[aria-expanded="true"] .rc-name {
+  text-decoration-thickness: 2px;
+}
+
+/* the open name: a faint tint of the link color (when every note is open, no name is singled out) */
+.research-cycle-works:not(.is-all) .rc-work[aria-expanded="true"] .rc-name {
+  background: color-mix(in srgb, var(--global-link-color) 12%, transparent);
+  box-shadow: 0 0 0 0.18rem color-mix(in srgb, var(--global-link-color) 12%, transparent);
+}
+
+.rc-work:focus-visible {
+  outline: 2px solid var(--global-link-color);
+  outline-offset: 3px;
+}
+
+/* a finger gets a taller target, and the lines of the graph stand further apart for it */
+@media (pointer: coarse) {
+  .rc-graph {
+    grid-auto-rows: 0.62rem;
+  }
+
+  .rc-work {
+    padding: 0.12rem 0;
+  }
+}
+
+/* A figure too narrow for six columns: the graph takes its four-column form, in which two works stand
+   under or over the work they build on, and the columns stand closer. The script reads --rc-layout
+   to draw that form's arrows. */
+@container (max-width: 38rem) {
+  .rc-graph {
+    --rc-layout: narrow;
+    column-gap: 1.6rem;
+  }
+
+  .rc-work {
+    grid-column: var(--cn);
+    grid-row: var(--rn) / span 4;
+  }
+}
+
+/* The notes: what a project adds to each question it speaks to. A note is a row across the card under
+   a dashed rule: the project's name with its link under it in a narrow first column, then its
+   questions, each a mark and a name, then the explanation, which gets all the room that is left.
+   Only the project's name is heavy; the question names and the explanations are plain text. On
+   a narrow figure the name and link stand on one line above the questions. */
+.rc-notes {
+  text-align: left;
+}
+
+.rc-note {
+  margin: 0.6rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--global-dark-border-color);
+}
+
+/* A closed note stays closed: the row layout below gives a note a display of its own, which would
+   otherwise undo the hidden attribute and leave every note showing. */
+.rc-note[hidden] {
+  display: none;
+}
+
+.research-cycle-node .rc-note-head {
+  margin: 0 0 0.3rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.rc-note-name {
+  font-weight: 650;
+}
+
+.rc-note-head a {
+  margin-left: 0.6rem;
+  color: var(--global-link-color);
+  font-family: $monospace;
+  font-size: 0.7rem;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  white-space: nowrap;
+}
+
+.rc-points {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.rc-points dt {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  color: var(--global-text-color);
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.rc-points dt .rt-dot {
+  --m: 0.52rem;
+}
+
+.rc-points dd {
+  margin: 0;
+  font-size: inherit;
+  text-wrap: pretty;
+}
+
+@container (min-width: 34rem) {
+  .rc-note {
+    display: grid;
+    grid-template-columns: 5.7rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 0.8rem;
+  }
+
+  .research-cycle-node .rc-note-head {
+    margin: 0;
+  }
+
+  .rc-note-name,
+  .rc-note-head a {
+    display: block;
+  }
+
+  .rc-note-head a {
+    margin: 0.05rem 0 0;
+  }
+}
+
+/* the button that opens or closes every note: a small chip, as a card's themes wear */
+.rc-all {
+  justify-self: center;
+  margin: 0.35rem 0 0;
+  padding: 0.04rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  @include rc-chip;
+}
+
+html[data-theme="dark"] .rc-all {
+  @include rc-chip-dark;
+}
+
+.rc-all:hover {
+  border-color: var(--global-link-color);
+}
+
+.rc-all:focus-visible {
+  outline: 2px solid var(--global-link-color);
+  outline-offset: 2px;
+}
+
+/* without scripts there is no graph and no button: every note is shown, each under its work's name */
+.no-js .rc-names,
+.no-js .rc-all {
+  display: none;
+}
+
+.no-js .rc-note[hidden] {
+  display: block;
+}
+
+/* Where there is room, the works card opens as a bar: its name on the left and the button on the
+   right, over the graph. It has no question line of its own. */
+@container (min-width: 34rem) {
+  .research-cycle-node--works {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name ask all"
+      "works works works";
+    align-items: center;
+    column-gap: 1.4rem;
+    padding: 0.55rem 1.1rem 1.1rem;
+  }
+
+  .research-cycle-node--works h3 {
+    grid-area: name;
+    justify-content: flex-start;
+    margin: 0;
+  }
+
+  .research-cycle-node--works .research-cycle-question {
+    grid-area: ask;
+    margin: 0;
+  }
+
+  .research-cycle-node--works .rc-all {
+    grid-area: all;
+    margin: 0;
+  }
+
+  /* The head's middle is empty (the name is at the left, the button at the right), so the graph is
+     drawn up into it: about as much room above the graph as below it. The graph's block then lies
+     over the foot of the head, so the name and the button are raised above it; otherwise the lower
+     half of the button could not be pressed. */
+  .research-cycle-node--works .research-cycle-works {
+    grid-area: works;
+    margin-top: -0.75rem;
+  }
+
+  .research-cycle-node--works h3,
+  .research-cycle-node--works .rc-all {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Where the arrows of the triangle go (the arrow itself, .research-cycle-edge, is defined below): two
+   slanted pairs between Definition and the lower cards, one pair between the lower cards at the
+   middle of their height, and an upright pair from the bubble down to the works and from the works
+   down to Application. */
+.research-cycle-sides {
+  position: relative;
+  grid-column: 2 / 5;
+  grid-row: 3;
+  align-self: stretch;
+}
+
+.research-cycle-sides .research-cycle-edge {
+  position: absolute;
+  top: 50%;
+  width: 3.4rem;
+}
+
+.research-cycle-edge--left {
+  left: calc(50% - 8rem);
+  transform: translate(-50%, -50%) rotate(-42deg);
+}
+
+.research-cycle-edge--right {
+  left: calc(50% + 8rem);
+  transform: translate(-50%, -50%) rotate(42deg);
+}
+
+.research-cycle-edge--base {
+  grid-column: 3;
+  grid-row: 4;
+  align-self: center;
+  margin: 0 0.6rem;
+}
+
+.research-cycle-edge--down {
+  grid-column: 1 / -1;
+  grid-row: 6;
+  align-self: center;
+  justify-self: center;
+  width: 1.5rem;
+  transform: rotate(90deg);
+}
+
+.research-cycle-edge--down2 {
+  grid-row: 8;
+}
+
+.research-cycle-around {
+  display: none;
+}
+
+/* Application's pictures (see _includes/research-works.html, written by _tools/research_works.py), in
+   two halves with a hairline between them: reasoning and communication, then embodied, the order of
+   the card's themes. A half holds its tasks or environments two on a line. A tile is a picture as
+   wide as the tile, in a frame of one shape on white, since most are figures drawn on white, and
+   under it its name, what it is in a few words, and the works that used it, as links. Where there is room the halves stand side
+   by side, four tiles on a line and the hairline upright; on a narrow figure one half stands under
+   the other. Nothing here has a set height: the card is as tall as its tiles and their words need. */
+/* a rule separates the card's head (name, themes, question) from the pictures under it */
+.research-cycle-apps {
+  --apps-pad: 0.9rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0.7rem 0 0.3rem;
+  padding-top: var(--apps-pad);
+  border-top: 1px solid var(--global-dark-border-color);
+}
+
+.rc-app-rule {
+  border-top: 1px solid var(--global-dark-border-color);
+}
+
+.rc-app-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 1.15rem 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rc-app-group li {
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+/* (the theme gives an image inside a figure a margin below it) */
+.research-cycle-apps img {
+  display: block;
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border: 1px solid var(--global-dark-border-color);
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* A tile's name says where the task comes from: highlighted when it was built by us; in a plain
+   outline when it was built by others. A line under the tiles is the key. */
+.rc-app-name {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.02rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+/* "built by us" is a chip in the warm amber of the first figure on the page (its Partially defined
+   block), which reads clearly against the card's gray; "built by others" is an empty outline. The
+   name stays in the text color. */
+.research-cycle-node--application {
+  --rc-ours: #c06f1d;
+}
+
+html[data-theme="dark"] .research-cycle-node--application {
+  --rc-ours: #c98a2e;
+}
+
+.rc-app-name--ours {
+  border: 1px solid var(--global-dark-border-color);
+  border-color: color-mix(in srgb, var(--rc-ours) 50%, transparent);
+  background: color-mix(in srgb, var(--rc-ours) 17%, transparent);
+  color: var(--global-text-color);
+}
+
+html[data-theme="dark"] .rc-app-name--ours {
+  background: color-mix(in srgb, var(--rc-ours) 26%, transparent);
+}
+
+.rc-app-name--existing {
+  border: 1px solid var(--global-dark-border-color);
+  color: var(--global-text-color);
+}
+
+.research-cycle-node .rc-app-legend {
+  grid-area: key;
+  margin: 0.5rem 0 0.1rem;
+  color: var(--global-text-color-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.rc-app-key {
+  display: inline-block;
+  width: 1.5rem;
+  height: 0.62rem;
+  margin: 0 0.4rem 0 1.1rem;
+  border-radius: 3px;
+  vertical-align: -0.02em;
+}
+
+.rc-app-key:first-child {
+  margin-left: 0;
+}
+
+/* what the task or environment is, in a few words */
+.rc-app-about {
+  display: block;
+  margin-top: 0.05rem;
+  font-size: 0.78rem;
+  line-height: 1.38;
+  text-wrap: balance;
+}
+
+.rc-app-works {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.rc-app-works a {
+  color: var(--global-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+/* side by side: the two halves share the same two rows (subgrid), so a row of tiles is level across
+   the hairline; where subgrid is missing each half keeps rows of its own */
+@container (min-width: 34rem) {
+  .research-cycle-apps {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.15rem 0.9rem;
+  }
+
+  .rc-app-group {
+    grid-row: 1 / span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .rc-app-group:first-child {
+    grid-column: 1;
+  }
+
+  .rc-app-group:last-child {
+    grid-column: 3;
+  }
+
+  /* the upright rule between the halves reaches up to the rule above the pictures */
+  .rc-app-rule {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: calc(var(--apps-pad) * -1);
+    border-top: 0;
+    border-left: 1px solid var(--global-dark-border-color);
+  }
+}
+
+/* Where there is room, Application opens as a bar: its name and themes on the left, its question
+   beside them, and the pictures across the foot. */
+@container (min-width: 34rem) {
+  .research-cycle-node--application {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "name ask"
+      "themes ask"
+      "works works"
+      "key key";
+    align-items: center;
+    column-gap: 1.4rem;
+    padding: 0.55rem 1.1rem;
+    text-align: left;
+  }
+
+  .research-cycle-node--application h3 {
+    grid-area: name;
+    align-self: end;
+    justify-content: flex-start;
+    margin: 0;
+  }
+
+  .research-cycle-node--application .research-cycle-theme {
+    grid-area: themes;
+    align-self: start;
+    justify-self: start;
+    justify-content: flex-start;
+    margin-top: 0.15rem;
+  }
+
+  .research-cycle-node--application .research-cycle-question {
+    grid-area: ask;
+    margin: 0;
+    text-align: center;
+  }
+
+  .research-cycle-node--application .research-cycle-apps {
+    grid-area: works;
+  }
+}
+
+/* On a narrow figure: one column of cards, each as wide as the figure allows, with a strip down the
+   right for the arrow that bends round from Definition to Computation. The arrows between neighbours
+   are the same two-way arrow turned upright. */
+@container (max-width: 34rem) {
+  .research-cycle-diagram {
+    --pad: 0.7rem;
+    grid-template-columns: var(--pad) minmax(0, 1fr) 2.5rem 0.25rem;
+    grid-template-rows: var(--pad) auto 2rem auto 2rem auto var(--pad) 2rem auto 2rem auto;
+  }
+
+  .research-cycle-bubble {
+    grid-row: 1 / 8;
+    border-radius: 20px;
+  }
+
+  .research-cycle-node--definition,
+  .research-cycle-node--representation,
+  .research-cycle-node--computation {
+    grid-column: 2;
+    max-width: none;
+  }
+
+  .research-cycle-node--definition { grid-row: 2; }
+  .research-cycle-node--representation { grid-row: 4; }
+  .research-cycle-node--computation { grid-row: 6; }
+
+  .research-cycle-node--works {
+    grid-column: 1 / -1;
+    grid-row: 9;
+  }
+
+  .research-cycle-node--application {
+    grid-column: 1 / -1;
+    grid-row: 11;
+    border-radius: 20px;
+  }
+
+  .research-cycle-sides {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .research-cycle-sides .research-cycle-edge--left {
+    left: 50%;
+    width: 1.3rem;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .research-cycle-sides .research-cycle-edge--right {
+    display: none;
+  }
+
+  .research-cycle-edge--base,
+  .research-cycle-edge--down {
+    align-self: center;
+    justify-self: center;
+    width: 1.3rem;
+    margin: 0;
+    transform: rotate(90deg);
+  }
+
+  .research-cycle-edge--base {
+    grid-column: 2;
+    grid-row: 5;
+  }
+
+  .research-cycle-edge--down {
+    grid-column: 1 / -1;
+    grid-row: 8;
+  }
+
+  .research-cycle-edge--down2 {
+    grid-row: 10;
+  }
+
+  /* Two brackets with rounded corners from the level of Definition's name to the foot of Computation,
+     one inside the other and the same distance apart all the way: the outer one ends in a head at
+     Computation, the inner one in a head at Definition. */
+  .research-cycle-around {
+    display: block;
+    position: relative;
+    grid-column: 3;
+    grid-row: 2 / 7;
+    margin: 1.3rem 0 1.3rem 0.45rem;
+  }
+
+  .rc-bend {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border: var(--rc-w) solid var(--global-text-color);
+    border-left: 0;
+    border-radius: 0 1.15rem 1.15rem 0;
+  }
+
+  .rc-bend--inner {
+    top: var(--rc-gap);
+    right: var(--rc-gap);
+    bottom: var(--rc-gap);
+    border-radius: 0 0.4rem 0.4rem 0;
+  }
+
+  .rc-tip {
+    position: absolute;
+    left: -0.5rem;
+    width: 1rem;
+    height: 1rem;
+    overflow: visible;
+  }
+
+  /* the head of the inner bracket, on its upper line, and the head of the outer one, on its lower line */
+  .rc-tip--top { top: calc(var(--rc-gap) - 0.5rem + var(--rc-w) / 2); }
+  .rc-tip--foot { bottom: calc(-0.5rem + var(--rc-w) / 2); }
+
+  .rc-tip path {
+    fill: none;
+    stroke: var(--global-text-color);
+    stroke-width: 2.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* a two-way arrow: a hairline with a chevron at each end (the edges of the illustration above; the
+   figure of the cards turns it into a pair of one-way arrows, below) */
 .research-cycle-edge {
   position: relative;
   display: block;
@@ -772,74 +1666,98 @@
   transform: translate(1px, -50%) rotate(45deg);
 }
 
-.research-cycle-edge--base {
-  grid-column: 2;
-  grid-row: 3;
-  width: 100%;
+/* Between the cards the two directions are drawn apart: two parallel bars, the upper one with its
+   head at the right end and the lower one with its head at the left end. They are heavy on purpose
+   (--rc-w), so the relations between the cards are the first thing read. The pair is then turned to
+   lie along the relation it stands for. */
+.research-cycle-diagram {
+  --rc-w: 3px;
+  --rc-gap: 0.75rem;
 }
 
-/* the two slanted sides sit between the apex and the base nodes */
-.research-cycle-sides {
-  position: relative;
-  grid-column: 1 / -1;
-  grid-row: 2;
-  align-self: stretch;
+.research-cycle-diagram .research-cycle-edge {
+  height: var(--rc-gap);
+  background:
+    linear-gradient(var(--global-text-color), var(--global-text-color)) left top / calc(100% - 2px) var(--rc-w) no-repeat,
+    linear-gradient(var(--global-text-color), var(--global-text-color)) right bottom / calc(100% - 2px) var(--rc-w) no-repeat;
 }
 
-.research-cycle-sides .research-cycle-edge {
-  position: absolute;
-  top: 50%;
-  width: 3.6rem;
+.research-cycle-diagram .research-cycle-edge::before,
+.research-cycle-diagram .research-cycle-edge::after {
+  width: 0.6rem;
+  height: 0.6rem;
 }
 
-.research-cycle-edge--left {
-  left: 34%;
-  transform: translate(-50%, -50%) rotate(-42deg);
+.research-cycle-diagram .research-cycle-edge::before {
+  top: calc(100% - var(--rc-w) / 2);
+  border-bottom-width: var(--rc-w);
+  border-left-width: var(--rc-w);
 }
 
-.research-cycle-edge--right {
-  left: 66%;
-  transform: translate(-50%, -50%) rotate(42deg);
+.research-cycle-diagram .research-cycle-edge::after {
+  top: calc(var(--rc-w) / 2);
+  border-top-width: var(--rc-w);
+  border-right-width: var(--rc-w);
 }
 
-.research-lenses {
-  margin-bottom: 0;
+/* ---- The marks ----------------------------------------------------------------------------------
+   Three colors, set on the page: a blue (the link color on the light theme), a green and an amber,
+   for Definition, Representation and Computation. Each of those cards wears a mark of its color
+   beside its name; a work wears the mark of each question it speaks to. The colors are chosen so
+   that any two stay well apart for readers with red-green or blue-yellow color blindness, on each
+   theme's own background: every pair is at least 11 apart (OKLab distance x100) under simulated
+   protanopia, deuteranopia and tritanopia, and at least 20 apart in full color; change one only
+   after checking the set again. */
+.research-page {
+  --rt-def: #1d4f91;
+  --rt-rep: #1aa291;
+  --rt-comp: #c06f1d;
 }
 
-/* each essay is a run-in block: "Name. Question? text", full width, no side column */
-.research-lens {
-  padding: 1.1rem 0 1.15rem;
-  border-top: 1px solid var(--global-border-color);
+html[data-theme="dark"] .research-page {
+  --rt-def: #3660c2;
+  --rt-rep: #2aa654;
+  --rt-comp: #905908;
 }
 
-.research-lens > p {
-  max-width: none;
-  margin: 0 0 0.55rem;
-  color: var(--global-text-color);
-  font-size: 0.88rem;
-  line-height: 1.62;
+/* A mark has a shape as well as a color, so the three questions can be told apart without color:
+   a circle for Definition, a diamond for Representation, a square for Computation: three plain,
+   compact shapes of one family (a triangle was tried and stood out too much). --m is the mark's
+   size; the diamond is drawn a little larger and the square a little smaller, so the three look
+   the same size. */
+.rt-dot {
+  --m: 0.62rem;
+  flex: 0 0 auto;
+  display: inline-block;
+  width: var(--m);
+  height: var(--m);
 }
 
-.research-lens > p:last-child {
-  margin-bottom: 0;
+/* (the side margins give the three marks the same footprint, so the words after them line up) */
+.rt-dot.rt-def {
+  margin: 0 calc(var(--m) * 0.07);
+  border-radius: 50%;
+  background: var(--rt-def);
 }
 
-/* the name and its question sit on their own line; the essay starts below */
-.research-lens > .research-lens-lead {
-  margin-bottom: 0.4rem;
+.rt-dot.rt-rep {
+  width: calc(var(--m) * 1.22);
+  height: calc(var(--m) * 1.22);
+  margin: 0 calc(var(--m) * -0.04);
+  background: var(--rt-rep);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
-.research-lens-name {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.research-lens-question {
-  font-style: italic;
+.rt-dot.rt-comp {
+  width: calc(var(--m) * 0.9);
+  height: calc(var(--m) * 0.9);
+  margin: 0 calc(var(--m) * 0.12);
+  border-radius: 1px;
+  background: var(--rt-comp);
 }
 
 /* A section opens with its name and a rule, both in the link color, so the line reads as a divider
-   and not as one more title: the years that group the works on Projects, and "Research motifs"
+   and not as one more title: the years that group the works on Projects, and "Research Interests"
    under the illustrations on Research. The rule is a tint of the name's color; the gray rule is the
    fallback where color-mix() is not supported. */
 .research-page .research-divider {
@@ -897,9 +1815,11 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* A paper's title is 16px where the page's text is 18px (0.889rem), at weight 650: a little under
+   the text size, since a title is heavier and often runs to two lines. */
 .research-work h3 {
-  margin: 0 0 0.3rem;
-  font-size: 1rem;
+  margin: 0 0 0.28rem;
+  font-size: 0.889rem;
   font-weight: 650;
   line-height: 1.4;
 }
@@ -920,10 +1840,28 @@
   font-weight: 650;
 }
 
+/* Every work that the Research page names carries that name here, right after its venue: a plain
+   outlined tag, so it is neither a venue nor a link. The same place for every work, whether or not
+   the title already contains the name. */
+.research-work-acronym {
+  padding: 0 0.4rem;
+  border: 1px solid var(--global-dark-border-color);
+  border-radius: 4px;
+  color: var(--global-text-color);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.research-work-acronym sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
 /* One line, after the publication rows on narjesno.github.io: the venue in a small chip, then the
-   Overview toggle and the links as plain underlined words. The toggle and the links are one group: on
-   a narrow screen they move below the chip together. The overview text opens below the line.
-   The toggle needs the page script; without scripts it is hidden and every overview shows. */
+   links as plain underlined words. On a narrow screen the links move below the chip together. */
 .research-work-more {
   display: flex;
   flex-wrap: wrap;
@@ -971,42 +1909,6 @@ html[data-theme="dark"] .research-work-venue {
   text-decoration-color: currentColor;
 }
 
-.research-work-toggle {
-  display: none;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--global-link-color);
-  font: inherit;
-  line-height: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.js .research-work-toggle {
-  display: block;
-}
-
-/* the caret is an inline block, so the underline stops before it */
-.research-work-toggle::after {
-  content: "\25BE";
-  display: inline-block;
-  margin-left: 0.35em;
-}
-
-.research-work-toggle[aria-expanded="true"]::after {
-  content: "\25B4";
-}
-
-.research-work-toggle:focus-visible {
-  outline: 2px solid var(--global-link-color);
-  outline-offset: 2px;
-}
-
 .research-work-inline-links {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1019,20 +1921,6 @@ html[data-theme="dark"] .research-work-venue {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   white-space: nowrap;
-}
-
-.research-work-overview {
-  flex: 0 0 100%;
-  font-family: $global-font-family;
-  margin: 0 !important;
-  padding-top: 0.25rem;
-  color: var(--global-text-color);
-  font-size: 0.86rem !important;
-  line-height: 1.62;
-}
-
-.js .research-work-more:has(.research-work-toggle[aria-expanded="false"]) > .research-work-overview {
-  display: none;
 }
 
 /* a heading-weight line in the text color; "Google Scholar" is an ordinary link */
@@ -1154,35 +2042,60 @@ html[data-theme="dark"] .research-work-figure img {
   --thumb-max: 5.95rem;
 }
 
-/* the last group opens with a line on what the healthcare papers have in common */
+/* The opening of the healthcare group, set apart as a note: its label and description sit in a
+   rounded frame with the faint wash the Research figure uses for a frame. The three papers follow
+   outside it as an ordinary list; they need no frame to say what they are. */
+.research-healthcare-bubble {
+  margin: 0.9rem 0 0.35rem;
+  padding: 0.7rem 1.1rem 0.8rem;
+  border: 1px solid var(--global-dark-border-color);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--global-text-color) 3%, transparent);
+}
+
+@media (max-width: 700px) {
+  .research-healthcare-bubble {
+    padding: 0.65rem 0.9rem 0.75rem;
+    border-radius: 16px;
+  }
+}
+
+/* The last group opens with what the healthcare papers have in common. That opening belongs to the
+   section's heading, not to the list: a small label in the page's monospace capitals and, under it,
+   a description in the muted color, with no rule between it and the first paper. A paper, by
+   contrast, starts with a heavy title in the text color, so the opening cannot be read as one more
+   paper. */
 .research-healthcare-intro {
-  margin: 0.8rem 0 1.2rem;
+  margin: 0;
 }
 
-.research-healthcare-intro p {
-  margin-top: 0;
-}
-
-/* one paragraph with a bold lead-in, the same pattern as the lenses on Research */
-.research-healthcare-intro > p {
-  margin-bottom: 0;
+.research-page .research-healthcare-kicker {
+  margin: 0 0 0.2rem;
   color: var(--global-text-color);
-  font-size: 0.88rem;
-  line-height: 1.62;
+  font-family: $monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  text-transform: uppercase;
 }
 
-/* The intro evens out its lines, so the last one is never a word or two; overviews just avoid a lone last word. */
-.research-healthcare-intro > p {
-  text-wrap: balance;
-}
-
-.research-work-overview {
+.research-page .research-healthcare-intro > p:not(.research-healthcare-kicker) {
+  margin: 0;
+  color: var(--global-text-color-muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
   text-wrap: pretty;
+}
+
+/* the framed opening stands in for the first paper's own rule, as a year's rule does elsewhere */
+.research-work-list--healthcare .research-work:first-child {
+  border-top: 0;
 }
 
 @media (max-width: 700px) {
   .research-fun {
-    --rf-cases: 100%;
+    --rf-cases: 82%;
     padding: 1rem 0.8rem 0.9rem;
   }
 
@@ -1243,8 +2156,14 @@ html[data-theme="dark"] .research-work-figure img {
     width: calc(50% - 0.5rem);
   }
 
+  /* no margin to stand in: the legend goes back under the policies, its entries side by side */
   .research-fun-legend {
-    justify-content: flex-start;
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.25rem 1.4rem;
+    margin-top: 0.6rem;
+    transform: none;
   }
 
   .research-intro {
@@ -1265,33 +2184,5 @@ html[data-theme="dark"] .research-work-figure img {
     height: 7rem;
     min-height: 0;
   }
-
-  .research-cycle-diagram {
-    grid-template-columns: minmax(0, 1fr) 2.6rem minmax(0, 1fr);
-    grid-template-rows: auto 2.8rem auto;
-  }
-
-  .research-cycle-node h3 {
-    font-size: 0.82rem;
-  }
-
-  .research-cycle-node .research-cycle-theme {
-    font-size: 0.58rem;
-  }
-
-  .research-cycle-sides .research-cycle-edge {
-    width: 2.6rem;
-  }
-
-  .research-cycle-edge--left {
-    left: 32%;
-    transform: translate(-50%, -50%) rotate(-52deg);
-  }
-
-  .research-cycle-edge--right {
-    left: 68%;
-    transform: translate(-50%, -50%) rotate(52deg);
-  }
-
 
 }

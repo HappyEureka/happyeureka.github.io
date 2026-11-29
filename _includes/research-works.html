@@ -1,0 +1,139 @@
+{% if include.card == "works" %}
+<div class="research-cycle-works">
+  <div class="rc-names rc-graph" role="group" aria-label="Projects, from left to right in the order they build on one another" data-edges="five-ws>damcs five-ws>cube five-ws~dig-to-heal damcs>dr-well damcs>coop2 cube>coop2 dig-to-heal>icore coop2>tea dig-to-heal>tea icore>tea coop2>shape tea>shape" data-edges-narrow="five-ws>damcs five-ws>cube five-ws~dig-to-heal damcs>dr-well damcs>coop2 cube>coop2 dig-to-heal^icore coop2>tea dig-to-heal>tea icore>tea coop2>shape tea^shape">
+    <svg class="rc-edges" aria-hidden="true"><path/></svg>
+    <button type="button" class="rc-work" data-node="five-ws" style="--c: 1; --r: 5; --cn: 1; --rn: 5" aria-expanded="false" aria-controls="rc-work-five-ws" aria-label="Five Ws, speaks to definition"><span class="rc-dots" aria-hidden="true"><span class="rt-dot rt-def"></span></span><span class="rc-name">Five Ws</span></button>
+    <button type="button" class="rc-work" data-node="damcs" style="--c: 2; --r: 3; --cn: 2; --rn: 3" aria-expanded="false" aria-controls="rc-work-damcs" aria-label="DAMCS, speaks to definition, representation"><span class="rc-dots" aria-hidden="true"><span class="rt-dot rt-def"></span><span class="rt-dot rt-rep"></span></span><span class="rc-name">DAMCS</span></button>
+    <button type="button" class="rc-work" data-node="cube" style="--c: 2; --r: 7; --cn: 2; --rn: 7" aria-expanded="false" aria-controls="rc-work-cube" aria-label="CUBE, speaks to definition"><span class="rc-dots" aria-hidden="true"><span class="rt-dot rt-def"></span></span><span class="rc-name">CUBE</span></button>
+    <button type="button" class="rc-work" data-node="dr-well" style="--c: 3; --r: 1; --cn: 3; --rn: 1" aria-expanded="false" aria-controls="rc-work-dr-well" aria-label="DR. WELL, speaks to representation, computation"><span class="rc-dots" aria-hidden="true"><span class="rt-dot rt-rep"></span><span class="rt-dot rt-comp"></span></span><span class="rc-name">DR. WELL</span></button>
+    <button type="button" class="rc-work" data-node="dig-to-heal" style="--c: 3; --r: 10; --cn: 3; --rn: 10" aria-expanded="false" aria-controls="rc-work-dig-to-heal" aria-label="DIG to Heal, speaks to definition, representation, computation"><span class="rc-dots" aria-hidden="true"><span class="rt-dot rt-def"></span><span class="rt-dot rt-rep"></span><span class="rt-dot rt-comp"></span></span><span class="rc-name">DIG to Heal</span></button>
+    <button type="button" class="rc-work" data-node="coop2" style="--c: 3; --r: 5; --cn: 3; --rn: 5" aria-expanded="false" aria-controls="rc-work-coop2" aria-label="COOP2, speaks to definition, representation, computation"><span class="rc-dots" aria-hidden="true"><span class="rt-dot rt-def"></span><span class="rt-dot rt-rep"></span><span class="rt-dot rt-comp"></span></span><span class="rc-name">COOP<sup>2</sup></span></button>
+    <button type="button" class="rc-work" data-node="icore" style="--c: 4; --r: 14; --cn: 3; --rn: 16" aria-expanded="false" aria-controls="rc-work-icore" aria-label="iCORE, speaks to representation, computation"><span class="rc-dots" aria-hidden="true"><span class="rt-dot rt-rep"></span><span class="rt-dot rt-comp"></span></span><span class="rc-name">iCORE</span></button>
+    <button type="button" class="rc-work" data-node="tea" style="--c: 5; --r: 9; --cn: 4; --rn: 9" aria-expanded="false" aria-controls="rc-work-tea" aria-label="TEA, speaks to definition, representation, computation"><span class="rc-dots" aria-hidden="true"><span class="rt-dot rt-def"></span><span class="rt-dot rt-rep"></span><span class="rt-dot rt-comp"></span></span><span class="rc-name">TEA</span></button>
+    <button type="button" class="rc-work" data-node="shape" style="--c: 6; --r: 3; --cn: 4; --rn: 2" aria-expanded="false" aria-controls="rc-work-shape" aria-label="SHAPE, speaks to definition"><span class="rc-dots" aria-hidden="true"><span class="rt-dot rt-def"></span></span><span class="rc-name">SHAPE</span></button>
+  </div>
+  <div class="rc-notes">
+    <div class="rc-note" id="rc-work-five-ws" hidden>
+      <p class="rc-note-head"><span class="rc-note-name">Five Ws</span><a href="https://openreview.net/forum?id=LGsed0QQVq" aria-label="Five Ws: paper">Paper</a></p>
+      <dl class="rc-points">
+        <dt><span class="rt-dot rt-def"></span>Definition</dt><dd>Surveys communication methods and structures in LLM multi-agent systems</dd>
+      </dl>
+    </div>
+    <div class="rc-note" id="rc-work-damcs" hidden>
+      <p class="rc-note-head"><span class="rc-note-name">DAMCS</span><a href="https://arxiv.org/abs/2502.05453" aria-label="DAMCS: paper">Paper</a></p>
+      <dl class="rc-points">
+        <dt><span class="rt-dot rt-def"></span>Definition</dt><dd>Designs tasks that require collaboration among multiple agents</dd>
+        <dt><span class="rt-dot rt-rep"></span>Representation</dt><dd>Organizes each agent&#x27;s memory as a hierarchical knowledge graph, updated through structured communication</dd>
+      </dl>
+    </div>
+    <div class="rc-note" id="rc-work-cube" hidden>
+      <p class="rc-note-head"><span class="rc-note-name">CUBE</span><a href="https://openreview.net/forum?id=T7OoS6t11c" aria-label="CUBE: paper">Paper</a></p>
+      <dl class="rc-points">
+        <dt><span class="rt-dot rt-def"></span>Definition</dt><dd>Designs tasks that require collaboration among multiple agents</dd>
+      </dl>
+    </div>
+    <div class="rc-note" id="rc-work-dr-well" hidden>
+      <p class="rc-note-head"><span class="rc-note-name">DR. WELL</span><a href="https://arxiv.org/abs/2511.04646" aria-label="DR. WELL: paper">Paper</a></p>
+      <dl class="rc-points">
+        <dt><span class="rt-dot rt-rep"></span>Representation</dt><dd>Organizes shared multi-agent experience in a layered graph of different levels of abstraction</dd>
+        <dt><span class="rt-dot rt-comp"></span>Computation</dt><dd>Aggregates success over the graph at each level of abstraction, for reuse</dd>
+      </dl>
+    </div>
+    <div class="rc-note" id="rc-work-dig-to-heal" hidden>
+      <p class="rc-note-head"><span class="rc-note-name">DIG to Heal</span><a href="https://arxiv.org/abs/2603.00309" aria-label="DIG to Heal: paper">Paper</a></p>
+      <dl class="rc-points">
+        <dt><span class="rt-dot rt-def"></span>Definition</dt><dd>Frames collaboration as sharing messages and work: what agents share now shapes what each can access later</dd>
+        <dt><span class="rt-dot rt-rep"></span>Representation</dt><dd>Models interaction as a network of information events passing among agent activations</dd>
+        <dt><span class="rt-dot rt-comp"></span>Computation</dt><dd>Defines failures on the interaction structure, then detects and heals them as they arise</dd>
+      </dl>
+    </div>
+    <div class="rc-note" id="rc-work-coop2" hidden>
+      <p class="rc-note-head"><span class="rc-note-name">COOP<sup>2</sup></span><a href="https://arxiv.org/abs/2603.00349" aria-label="COOP2: paper">Paper</a></p>
+      <dl class="rc-points">
+        <dt><span class="rt-dot rt-def"></span>Definition</dt><dd>Formalizes cooperative tasks as constraint-guarded state transitions that agents must jointly satisfy</dd>
+        <dt><span class="rt-dot rt-rep"></span>Representation</dt><dd>Connects agents&#x27; symbolic activity (plans, messages, interruptions) to grounded actions and task progress</dd>
+        <dt><span class="rt-dot rt-comp"></span>Computation</dt><dd>Diagnoses where and why cooperation breaks down, then repairs predicted constraint failures</dd>
+      </dl>
+    </div>
+    <div class="rc-note" id="rc-work-icore" hidden>
+      <p class="rc-note-head"><span class="rc-note-name">iCORE</span><a href="https://arxiv.org/abs/2607.27429" aria-label="iCORE: paper">Paper</a></p>
+      <dl class="rc-points">
+        <dt><span class="rt-dot rt-rep"></span>Representation</dt><dd>Links a cooperation graph of interactions to an obligation graph of work and assignments through an audit map</dd>
+        <dt><span class="rt-dot rt-comp"></span>Computation</dt><dd>Formalizes work soundness and assignment stability, with local-to-global guarantees and a performance bound</dd>
+      </dl>
+    </div>
+    <div class="rc-note" id="rc-work-tea" hidden>
+      <p class="rc-note-head"><span class="rc-note-name">TEA</span><a href="/tea/" aria-label="TEA: project page">Project page</a></p>
+      <dl class="rc-points">
+        <dt><span class="rt-dot rt-def"></span>Definition</dt><dd>Unifies interdependence by connecting environment changes to agent interactions</dd>
+        <dt><span class="rt-dot rt-rep"></span>Representation</dt><dd>Couples an agent interaction graph with an agent-built task graph, both grounded in the shared environment</dd>
+        <dt><span class="rt-dot rt-comp"></span>Computation</dt><dd>Recovers a collaboration policy from a trace, then improves it against task progress and outcomes</dd>
+      </dl>
+    </div>
+    <div class="rc-note" id="rc-work-shape" hidden>
+      <p class="rc-note-head"><span class="rc-note-name">SHAPE</span><a href="/shape/" aria-label="SHAPE: project page">Project page</a></p>
+      <dl class="rc-points">
+        <dt><span class="rt-dot rt-def"></span>Definition</dt><dd>Characterizes what a task demands of a team: parallel participation and heterogeneous participation</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% if include.card == "app" %}
+<div class="research-cycle-apps">
+  <ul class="rc-app-group" aria-label="Reasoning and communication">
+    <li>
+      <img src="/assets/images/research/application-coding.svg" alt="A code base of four files over a pool of six agents; five work on a file each, two of them on the same file" loading="lazy">
+      <span class="rc-app-name rc-app-name--ours">Collaborative coding<span class="screen-reader-text">, built by us</span></span>
+      <span class="rc-app-about">collectively refactor a redundant code base</span>
+      <span class="rc-app-works"><a href="/tea/">TEA</a></span>
+    </li>
+    <li>
+      <img src="/assets/images/research/application-silo-bench.svg" alt="A list of nine numbers split among three agents, each closed in with its own three; the question is about the whole list" loading="lazy">
+      <span class="rc-app-name rc-app-name--existing">Silo-Bench<span class="screen-reader-text">, built by others</span></span>
+      <span class="rc-app-about">communication among agents holding partial information</span>
+      <span class="rc-app-works"><a href="/tea/">TEA</a></span>
+    </li>
+    <li>
+      <img src="/assets/images/research/application-parallel-tasks.svg" alt="A long list cut into four equal parts, one agent working on each part at the same time, and their counts merged into one chart" loading="lazy">
+      <span class="rc-app-name rc-app-name--ours">Fully parallelizable tasks<span class="screen-reader-text">, built by us</span></span>
+      <span class="rc-app-about">independent parts, processed at once, then merged</span>
+      <span class="rc-app-works"><a href="https://arxiv.org/abs/2607.27429">iCORE</a>, <a href="https://arxiv.org/abs/2603.00309">DIG to Heal</a></span>
+    </li>
+    <li>
+      <img src="/assets/images/research/application-dependent-tasks.svg" alt="Six steps in three stages, an agent on each: three first steps, two that each merge two of them, and a last one that merges those two" loading="lazy">
+      <span class="rc-app-name rc-app-name--ours">Tasks with dependencies<span class="screen-reader-text">, built by us</span></span>
+      <span class="rc-app-about">dependent parts, processed in stages, then merged</span>
+      <span class="rc-app-works"><a href="https://arxiv.org/abs/2607.27429">iCORE</a>, <a href="https://arxiv.org/abs/2603.00309">DIG to Heal</a></span>
+    </li>
+  </ul>
+  <span class="rc-app-rule" aria-hidden="true"></span>
+  <ul class="rc-app-group" aria-label="Embodied">
+    <li>
+      <img src="/assets/images/research/application-behavior.jpg" alt="Two mobile robots, one with an arm, moving a box across a simulated living room" loading="lazy">
+      <span class="rc-app-name rc-app-name--existing">BEHAVIOR<span class="screen-reader-text">, built by others</span></span>
+      <span class="rc-app-about">3D household tasks</span>
+      <span class="rc-app-works"><a href="/shape/">SHAPE</a></span>
+    </li>
+    <li>
+      <img src="/assets/images/research/application-ma-crafter.jpg" alt="Six agents&#x27; views of one Crafter world: grass, stone, lava, and each agent&#x27;s inventory" loading="lazy">
+      <span class="rc-app-name rc-app-name--ours">MA-Crafter<span class="screen-reader-text">, built by us</span></span>
+      <span class="rc-app-about">2D resource collection and tool crafting game</span>
+      <span class="rc-app-works"><a href="https://arxiv.org/abs/2603.00349">COOP<sup>2</sup></a>, <a href="https://arxiv.org/abs/2502.05453">DAMCS</a></span>
+    </li>
+    <li>
+      <img src="/assets/images/research/application-cube.jpg" alt="A grid with five agents, boxes of different sizes and a goal zone along one edge" loading="lazy">
+      <span class="rc-app-name rc-app-name--ours">CUBE<span class="screen-reader-text">, built by us</span></span>
+      <span class="rc-app-about">2D collective block pushing</span>
+      <span class="rc-app-works"><a href="https://arxiv.org/abs/2603.00349">COOP<sup>2</sup></a>, <a href="https://arxiv.org/abs/2511.04646">DR. WELL</a>, <a href="https://openreview.net/forum?id=T7OoS6t11c">CUBE</a></span>
+    </li>
+    <li>
+      <img src="/assets/images/research/application-digital-twin.png" alt="An LLM-based digital twin of a building&#x27;s occupants feeding their preferences to an air-conditioning controller" loading="lazy">
+      <span class="rc-app-name rc-app-name--ours">Digital twin<span class="screen-reader-text">, built by us</span></span>
+      <span class="rc-app-about">temperature control in a simulated shopping mall</span>
+      <span class="rc-app-works"><a href="https://arxiv.org/abs/2403.16809">LLM Digital Twin</a></span>
+    </li>
+  </ul>
+</div>
+<p class="rc-app-legend"><span class="rc-app-key rc-app-name--ours" aria-hidden="true"></span>built by us<span class="rc-app-key rc-app-name--existing" aria-hidden="true"></span>built by others</p>
+{% endif %}
