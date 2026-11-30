@@ -51,7 +51,7 @@ I really enjoy working with students. I've been a TA for a mix of undergrad and 
 
 <dl class="about-rows">
   <dt>Conference reviewer</dt>
-  <dd>ICLR27, AAAI27, NeurIPS26 E&amp;D, ICML26, NeurIPS25 workshops (<a href="https://sites.google.com/view/law-2025">LAW</a>, <a href="https://sea-workshop.github.io/">SEA</a>)</dd>
+  <dd><a href="https://iclr.cc/Conferences/2027">ICLR27</a>, <a href="https://aaai.org/conference/aaai/aaai-27/">AAAI27</a>, <a href="https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets">NeurIPS26 E&amp;D</a>, <a href="https://icml.cc/Conferences/2026">ICML26</a>, NeurIPS25 workshops (<a href="https://sites.google.com/view/law-2025">LAW</a>, <a href="https://sea-workshop.github.io/">SEA</a>)</dd>
   <dt>Journal reviewer</dt>
-  <dd>TMLR26, ACM Transactions on Autonomous and Adaptive Systems (TAAS25), IEEE Journal on Selected Areas in Communications (JSAC25)</dd>
+  <dd><a href="https://jmlr.org/tmlr/">TMLR26</a>, <a href="https://dl.acm.org/journal/taas">ACM TAAS25</a>, <a href="https://www.comsoc.org/publications/journals/ieee-jsac">IEEE JSAC25</a></dd>
 </dl>
