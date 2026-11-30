@@ -89,12 +89,21 @@ excerpt: "Definition, representation, and computation of collaboration among int
           setAll(allButton.getAttribute('aria-expanded') !== 'true');
           return;
         }
-        /* a work under an application tile selects that project in the graph above and brings the graph into view */
+        /* a work under an application tile selects that project in the graph above and brings the graph into view; pressed again, it closes it */
         var used = event.target.closest('.rc-app-work');
         if (used) {
           var project = box.querySelector('.rc-work[data-node="' + used.getAttribute('data-work') + '"]');
           if (!project) { return; }
+          /* pressing it again, while that project is the one open, closes it, as pressing its name in the graph does */
+          var open = project.getAttribute('aria-expanded') === 'true' && !box.classList.contains('is-all');
+          var held = used.getBoundingClientRect().top;
           setAll(false);
+          if (open) {
+            /* the note that closed stood above the tile: keep the pressed name where it was in the window */
+            var moved = used.getBoundingClientRect().top - held;
+            if (moved) { window.scrollBy(0, moved); }
+            return;
+          }
           set(project, true);
           if (project.focus) { project.focus({ preventScroll: true }); }
           /* The jump is immediate, not animated: the note that opens (and the one that closes) changes the height of what
