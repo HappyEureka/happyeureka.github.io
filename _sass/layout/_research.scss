@@ -9,7 +9,7 @@
 
   /* The wash of a frame (the three questions, Application, the healthcare note): the same light blue
      as the Open-ended block of the illustration, 10% of the link blue. A neutral light gray was used
-     first and read as yellowish on some displays. On the dark theme it is a touch of the text color. */
+     first and read as yellowish on some displays. The dark theme uses that block's dark color. */
   --research-wash: color-mix(in srgb, #1d4f91 10%, var(--global-bg-color));
   max-width: 920px;
   color: var(--global-text-color);
@@ -116,7 +116,7 @@
 .research-fun-kicker {
   margin: 0 0 0.35rem !important;
   color: var(--global-text-color-muted);
-  font-family: $monospace;
+  font-family: $label-font;
   font-size: 0.66rem !important;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -531,7 +531,7 @@ html[data-theme="dark"] .research-fun-panel--open {
 
 .rf-gate text {
   fill: var(--global-text-color);
-  font-family: $monospace;
+  font-family: $label-font;
   font-size: 7.4px;
   font-weight: 500;
   text-anchor: middle;
@@ -888,15 +888,15 @@ html[data-theme="dark"] .research-fun-panel--open {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.25rem 0.3rem;
+  gap: 0.25rem 0.2rem;
   margin-bottom: 0;
   font-size: 0.68rem;
   line-height: 1.45;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
 }
 
 .research-cycle-theme span {
-  padding: 0.04rem 0.45rem;
+  padding: 0.04rem 0.35rem;
   white-space: nowrap;
   @include rc-chip;
 }
@@ -942,10 +942,18 @@ html[data-theme="dark"] .research-cycle-theme span {
 
 .research-cycle-node .research-cycle-question {
   margin-top: 0.45rem;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-style: italic;
   line-height: 1.45;
   text-wrap: balance;
+}
+
+/* between the phone layout and the full one the cards are at their narrowest: a slightly smaller
+   question keeps each on two lines in the system fonts */
+@container (min-width: 34.01rem) and (max-width: 44rem) {
+  .research-cycle-node .research-cycle-question {
+    font-size: 0.7rem;
+  }
 }
 
 /* The works (see _includes/research-works.html, written by _tools/research_works.py): one graph of
@@ -1116,7 +1124,7 @@ html[data-theme="dark"] .research-cycle-theme span {
 .rc-note-head a {
   margin-left: 0.6rem;
   color: var(--global-link-color);
-  font-family: $monospace;
+  font-family: $label-font;
   font-size: 0.7rem;
   text-decoration: underline;
   text-underline-offset: 0.16em;
@@ -1125,11 +1133,11 @@ html[data-theme="dark"] .research-cycle-theme span {
 
 .rc-points {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-columns: 6.3rem minmax(0, 1fr);
   align-items: baseline;
   gap: 0.2rem 0.5rem;
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -1140,7 +1148,7 @@ html[data-theme="dark"] .research-cycle-theme span {
   margin: 0;
   padding: 0;
   color: var(--global-text-color);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 400;
   line-height: 1.5;
   white-space: nowrap;
@@ -1159,7 +1167,7 @@ html[data-theme="dark"] .research-cycle-theme span {
 @container (min-width: 34rem) {
   .rc-note {
     display: grid;
-    grid-template-columns: 5.7rem minmax(0, 1fr);
+    grid-template-columns: 5.2rem minmax(0, 1fr);
     align-items: baseline;
     column-gap: 0.8rem;
   }
@@ -1366,9 +1374,9 @@ html[data-theme="dark"] .rc-all {
 .rc-app-name {
   display: inline-block;
   margin-top: 0.5rem;
-  padding: 0.02rem 0.45rem;
+  padding: 0.02rem 0.3rem;
   border-radius: 4px;
-  font-size: 0.82rem;
+  font-size: 0.73rem;
   font-weight: 650;
   line-height: 1.4;
 }
@@ -1426,7 +1434,7 @@ html[data-theme="dark"] .rc-app-name--ours {
 .rc-app-about {
   display: block;
   margin-top: 0.05rem;
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   line-height: 1.38;
   text-wrap: balance;
 }
@@ -1758,8 +1766,9 @@ html[data-theme="dark"] .rc-app-name--ours {
   --rt-comp: #c06f1d;
 }
 
+/* (on the dark theme too, the wash is the Open-ended block's: 14% of the link color) */
 html[data-theme="dark"] .research-page {
-  --research-wash: color-mix(in srgb, var(--global-text-color) 3%, var(--global-bg-color));
+  --research-wash: color-mix(in srgb, var(--global-link-color) 14%, var(--global-bg-color));
   --rt-def: #3660c2;
   --rt-rep: #2aa654;
   --rt-comp: #905908;
@@ -1813,7 +1822,7 @@ html[data-theme="dark"] .research-page {
   padding: 0;
   border: 0;
   color: var(--global-link-color);
-  font-family: $monospace;
+  font-family: $label-font;
   font-size: 0.86rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1860,11 +1869,12 @@ html[data-theme="dark"] .research-page {
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* A paper's title is 16px where the page's text is 18px (0.889rem), at weight 650: a little under
-   the text size, since a title is heavier and often runs to two lines. */
+/* A paper's title is 14.6px where the page's text is 18px (0.81rem), at weight 650. It was 16px in
+   Source Sans 3; the system fonts are wider, and this is the size at which the same titles as before
+   keep to one line on a desktop (in Helvetica Neue and in San Francisco). */
 .research-work h3 {
   margin: 0 0 0.28rem;
-  font-size: 0.889rem;
+  font-size: 0.81rem;
   font-weight: 650;
   line-height: 1.4;
 }
@@ -1912,7 +1922,7 @@ html[data-theme="dark"] .research-page {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.3rem 0.7rem;
-  font-family: $monospace;
+  font-family: $label-font;
   font-size: 0.72rem;
   line-height: 1.6;
 }
@@ -1971,6 +1981,7 @@ html[data-theme="dark"] .research-work-venue {
 /* The page's head: the Google Scholar line and, at the right end of the same line, a key to the two
    tags of an entry. The key is just the two tags naming themselves, "Venue" in the venue's chip and
    "Project name" in the outlined tag; a sentence explaining them was tried and read as over-explaining.
+   After them, the star of an author line: equal contribution.
    The key drops under the line where there is no room beside it. */
 .projects-head {
   display: flex;
@@ -1996,10 +2007,23 @@ html[data-theme="dark"] .research-work-venue {
   line-height: 1.5;
 }
 
-/* the two sample tags are set in the monospace of the real ones */
+/* the star that marks equal contribution in an author line, and what it means */
+.projects-key-note {
+  margin-left: 0.35rem;
+  color: var(--global-text-color-muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.projects-key-star {
+  color: var(--global-text-color);
+  font-weight: 650;
+}
+
+/* the two sample tags are set in the label face of the real ones */
 .projects-key .research-work-venue,
 .projects-key .research-work-acronym {
-  font-family: $monospace;
+  font-family: $label-font;
 }
 
 /* a heading-weight line in the text color; "Google Scholar" is an ordinary link */
@@ -2151,7 +2175,7 @@ html[data-theme="dark"] .research-work-figure img {
 .research-page .research-healthcare-kicker {
   margin: 0 0 0.2rem;
   color: var(--global-text-color);
-  font-family: $monospace;
+  font-family: $label-font;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.08em;

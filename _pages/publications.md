@@ -12,7 +12,7 @@ excerpt: "Publications on collaboration among intelligent entities, with their p
 <div class="research-page projects-page">
   <div class="projects-head">
     <p class="projects-scholar">Full list on <a href="https://scholar.google.com/citations?hl=en&amp;user=HnhN3tYAAAAJ">Google Scholar</a></p>
-    <p class="projects-key"><span class="screen-reader-text">Key to the tags of an entry: </span><span class="research-work-venue">Venue</span><span class="research-work-acronym">Project name</span></p>
+    <p class="projects-key"><span class="screen-reader-text">Key to the tags of an entry: </span><span class="research-work-venue">Venue</span><span class="research-work-acronym">Project name</span><span class="projects-key-note"><span class="projects-key-star">*</span> Equal contribution</span></p>
   </div>
 
   <section class="research-year-group" aria-labelledby="year-2026">

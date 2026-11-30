@@ -13,12 +13,13 @@ $doc-font-size              : 16;
 $paragraph-indent           : false; // true, false (default)
 $indent-var                 : 1.3em;
 
-/* Typefaces. The two web fonts are loaded in _includes/head/custom.html; the system stacks are the
-   fallback while they load or if they cannot be fetched. */
+/* Typefaces: the theme's defaults, the reader's own system fonts; no web font is loaded (Source Sans 3
+   and IBM Plex Mono were used from 2026-10-05 to 2026-11-29). */
 $serif                      : Georgia, Times, serif;
-$system-sans                : -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
-$sans-serif                 : "Source Sans 3", $system-sans;
-$monospace                  : "IBM Plex Mono", ui-monospace, "SF Mono", Monaco, Consolas, "Lucida Console", monospace;
+$sans-serif                 : -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+$monospace                  : Monaco, Consolas, "Lucida Console", monospace;
+// small labels, chips and link lines (venues, years, "Paper"): the text face
+$label-font                 : $sans-serif;
 
 /* Sans serif typefaces */
 $sans-serif-narrow          : $sans-serif;
