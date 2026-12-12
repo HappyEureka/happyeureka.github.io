@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>COOP^2: Defining, Observing, and Repairing Cooperation in LLM Multi-Agent Systems</title>
-  <meta name="description" content="Cooperation in LLM multi-agent systems is often inferred from outcomes rather than defined directly. COOP^2 formalizes what cooperative tasks require and how LLM agents cooperate." />
-  <meta name="keywords" content="COOP^2, LLM agents, multi-agent systems, cooperation, process-level evaluation, cooperative constraints, COOP^2-Repair, MA-Crafter, CUBE, MAEIL" />
+  <meta name="description" content="COOP^2 makes cooperation in LLM multi-agent systems an explicit, observable process: it defines how agents interact, designs tasks that require cooperation, and repairs predicted failures. NeurIPS 2026, Evaluations and Datasets Track." />
+  <meta name="keywords" content="COOP^2, LLM agents, multi-agent systems, cooperation, process-level evaluation, cooperative requirements, COOP^2-Repair, MA-Crafter, CUBE, MAEIL, NeurIPS 2026" />
 
   <meta property="og:title" content="COOP^2: Defining, Observing, and Repairing Cooperation in LLM Multi-Agent Systems" />
-  <meta property="og:description" content="Moving LLM-agent cooperation from an implicit assumption to a first-class, observable object of study." />
+  <meta property="og:description" content="COOP^2 makes cooperation in LLM multi-agent systems an explicit, observable process. NeurIPS 2026, Evaluations and Datasets Track." />
   <meta property="og:url" content="https://happyeureka.github.io/coop2/" />
   <meta property="og:image" content="https://happyeureka.github.io/coop2/figs/coop2-in-5-minutes-card.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -18,10 +18,10 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="COOP^2: Defining, Observing, and Repairing Cooperation in LLM Multi-Agent Systems" />
-  <meta name="twitter:description" content="Cooperation is often inferred from outcomes rather than defined directly. COOP^2 formalizes what cooperative tasks require and how LLM agents cooperate." />
+  <meta name="twitter:description" content="COOP^2 makes cooperation in LLM multi-agent systems an explicit, observable process. NeurIPS 2026, Evaluations and Datasets Track." />
   <meta name="twitter:image" content="https://happyeureka.github.io/coop2/figs/coop2-in-5-minutes-card.jpg" />
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,700|Castoro:400,700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:300i,400,400i,700,800i|Castoro:400,700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../damcs/static/css/bulma.min.css" />
   <link rel="stylesheet" href="../damcs/static/css/bulma-carousel.min.css" />
   <link rel="stylesheet" href="../damcs/static/css/bulma-slider.min.css" />
@@ -44,15 +44,20 @@
     }
     .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
     .section-title { margin-bottom: 1.25rem; }
+    .section.hero > .container { width: 100%; }
     .publication-title {
       font-size: 2.75rem !important;
       line-height: 1.15;
     }
+    .venue { margin: 0 auto; font-size: 1.1rem; font-weight: 600; }
+    .venue a { color: var(--accent); }
+    .venue a:hover { text-decoration: underline; }
     .hero-question {
-      margin: 0.8rem auto 0.35rem;
+      max-width: 880px;
+      margin: 0 auto 0.35rem;
       font-size: 1.55rem;
       font-weight: 400;
-      line-height: 1.25;
+      line-height: 1.3;
       color: rgba(0,0,0,0.82);
     }
     .hero-answer {
@@ -62,6 +67,23 @@
       line-height: 1.55;
       color: rgba(0,0,0,0.68);
     }
+    .hero-question, .hero-answer { text-wrap: balance; }
+    /* two words set in the weight they name */
+    em.light { font-weight: 300; }
+    em.heavy { font-weight: 800; color: rgba(0,0,0,0.85); }
+    /* a failure mode, in the poster's red */
+    strong.fail { color: #d90000; }
+    /* the one sentence under a section title */
+    .section-title.has-lead { margin-bottom: 0.5rem; }
+    .section-lead {
+      max-width: 820px;
+      margin: 0 auto 1.5rem;
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: rgba(0,0,0,0.72);
+    }
+    .subhead { margin-top: 2.25rem; }
+    .tagline { margin-left: 0.4rem; font-size: 1.05rem; font-weight: 400; color: rgba(0,0,0,0.6); }
     .card.rounded { border-radius: 8px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
     /* the five-minute video under the title: framed like the cards, the poster shown until it is played */
     .teaser-video {
@@ -80,17 +102,27 @@
       background: linear-gradient(135deg, rgba(37,99,235,0.065) 0%, rgba(239,246,255,0.5) 100%);
       box-shadow: 0 8px 24px rgba(37,99,235,0.07);
     }
-    .evaluation-view {
-      padding: 0.45rem 0;
-    }
-    .evaluation-view .title { margin-bottom: 0.2rem; }
-    .evaluation-view .mini { margin: 0; }
     .figure {
       border-radius: 8px;
       border: 1px solid rgba(0,0,0,0.08);
       background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
       overflow: hidden;
     }
+    .figure img { display: block; width: 100%; height: auto; }
+    .figure.fill { height: 100%; }
+    .figure.narrow img { max-width: 760px; margin: 0 auto; }
+    /* a figure with underbraces: each names the span of the figure above it */
+    .scoped { max-width: 760px; margin: 0 auto; padding-bottom: 0.9rem; }
+    .brace { display: flex; align-items: flex-start; height: 16px; margin-top: 0.5rem; color: rgba(0,0,0,0.62); }
+    .brace span { flex: 1; box-sizing: border-box; height: 9px; border: 0 solid currentColor; }
+    .brace span:nth-child(1) { border-left-width: 2px; border-bottom-width: 2px; border-bottom-left-radius: 9px; }
+    .brace span:nth-child(2) { margin-top: 7px; border-right-width: 2px; border-top-width: 2px; border-top-right-radius: 9px; }
+    .brace span:nth-child(3) { margin-top: 7px; border-left-width: 2px; border-top-width: 2px; border-top-left-radius: 9px; }
+    .brace span:nth-child(4) { border-right-width: 2px; border-bottom-width: 2px; border-bottom-right-radius: 9px; }
+    .scope { margin: 0.15rem 0 0; padding: 0 0.6rem; text-align: center; text-wrap: balance; font-size: 0.95rem; line-height: 1.35; color: rgba(0,0,0,0.62); }
+    .scope strong { margin-right: 0.35em; font-size: 1.08rem; color: rgba(0,0,0,0.88); }
+    .stack { display: flex; flex-direction: column; gap: 1rem; height: 100%; }
+    .stack .finding-card { height: auto; flex: 1 1 auto; }
     .figure .ph {
       display: grid; place-items: center;
       aspect-ratio: 16 / 9;
@@ -102,7 +134,6 @@
     }
     .figure .cap { padding: 0.85rem 1rem; font-size: 0.95rem; color: rgba(0,0,0,0.75); }
     .mini { font-size: 0.92rem; color: rgba(0,0,0,0.75); }
-    .accent { color: var(--accent); }
     .toc a { color: rgba(0,0,0,0.8); }
     .toc a:hover { color: var(--accent); }
     .tagish {
@@ -110,6 +141,87 @@
       border-radius: 999px; background: rgba(37,99,235,0.10);
       color: rgba(37,99,235,1); font-weight: 600; font-size: 0.85rem;
       border: 1px solid rgba(37,99,235,0.18);
+    }
+    code {
+      padding: 0.12em 0.4em;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.055);
+      color: rgba(0,0,0,0.82);
+    }
+    /* a short definition: a name and one sentence */
+    .term {
+      height: 100%;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .term .name { margin-bottom: 0.3rem; font-size: 0.98rem; font-weight: 700; color: rgba(0,0,0,0.85); }
+    .term .mini { margin: 0; }
+    .term code { white-space: nowrap; }
+    .clock-c { color: #e2492e; font-weight: 700; }
+    .clock-e { color: #2436d9; font-weight: 700; }
+    /* an interaction stage, drawn as in the figures: a box, executing shaded */
+    .stage {
+      display: inline-block;
+      min-width: 1.5em;
+      padding: 0.12em 0.3em;
+      border: 1.5px solid rgba(0,0,0,0.78);
+      border-radius: 4px;
+      background: #fff;
+      color: rgba(0,0,0,0.88);
+      font-size: 0.8em;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      vertical-align: 0.08em;
+    }
+    .stage.x { background: #e4e4e4; }
+    .table-card {
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px;
+      background: #fff;
+      overflow-x: auto;
+    }
+    .req-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.45; }
+    .req-table th {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1.5px solid rgba(0,0,0,0.12);
+      text-align: left;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: rgba(0,0,0,0.5);
+    }
+    .req-table td {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      vertical-align: top;
+      color: rgba(0,0,0,0.75);
+    }
+    .req-table tr:last-child td { border-bottom: 0; }
+    .req-table td:first-child > b { display: block; color: rgba(0,0,0,0.85); }
+    .req-table td:first-child > span { display: block; font-size: 0.86rem; color: rgba(0,0,0,0.55); }
+    .req-table th:first-child, .req-table td:first-child { width: 38%; }
+    .measures li { padding: 0.14rem 0; font-size: 0.95rem; color: rgba(0,0,0,0.78); }
+    .measures li span { color: rgba(0,0,0,0.52); }
+    .steps { list-style: none; margin: 0 0 1rem; counter-reset: step; }
+    .steps li {
+      position: relative;
+      min-height: 1.8rem;
+      margin-bottom: 0.55rem;
+      padding: 0.15rem 0 0 2.5rem;
+      font-size: 1.02rem;
+      color: rgba(0,0,0,0.82);
+      counter-increment: step;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: 0;
+      width: 1.8rem; height: 1.8rem;
+      border: 1.5px solid rgba(0,0,0,0.6);
+      border-radius: 50%;
+      font-size: 0.88rem; font-weight: 700; line-height: 1.6rem;
+      text-align: center;
+      color: rgba(0,0,0,0.75);
     }
     .technical-details {
       margin-top: 0.85rem;
@@ -137,6 +249,7 @@
     .technical-details[open] > summary::after { content: "−"; }
     .technical-details[open] > summary { border-bottom: 1px solid rgba(37,99,235,0.12); }
     .technical-body { padding: 0.9rem 1rem 1rem; }
+    .technical-body .katex-display { margin: 0.6rem 0; padding: 0.15rem 0; overflow-x: auto; overflow-y: hidden; }
     .formulation-toggle {
       position: fixed;
       right: 1.25rem;
@@ -155,12 +268,16 @@
     }
     .formulation-toggle:hover { background: var(--accent); }
     .formulation-toggle:focus-visible { outline: 3px solid rgba(37,99,235,0.35); outline-offset: 3px; }
-    .framework-pair > .column { display: flex; flex-direction: column; }
-    .framework-pair > .column > .technical-details { margin-top: auto; }
     @media (max-width: 768px) {
       .publication-title { font-size: 2rem !important; }
+      .hero-question { font-size: 1.3rem; }
+      .scope strong { display: block; margin-right: 0; }
+      .scope .colon { display: none; }
+      .tagline { display: block; margin: 0.2rem 0 0; }
+      .figure.portrait img { max-width: 320px; margin: 0 auto; }
+      .req-table { font-size: 0.86rem; }
+      .req-table th, .req-table td { padding: 0.5rem 0.55rem; }
       .formulation-toggle { right: 0.75rem; bottom: 0.75rem; font-size: 0.78rem; }
-      .framework-pair > .column > .technical-details { margin-top: 0.85rem; }
     }
   </style>
 
@@ -190,16 +307,11 @@
               Cooperation in LLM Multi-Agent Systems
             </h1>
 
-            <p class="hero-question">
-              What does <strong>cooperation</strong> mean, and what does it mean for <strong>LLM agents</strong>?
+            <p class="venue">
+              <a href="https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets" target="_blank">NeurIPS 2026 · Evaluations and Datasets Track</a>
             </p>
 
-            <p class="hero-answer">
-              Cooperation is often inferred from outcomes rather than defined directly. COOP<sup>2</sup> formalizes what cooperative
-              tasks require and how LLM agents cooperate, making cooperation observable as it unfolds.
-            </p>
-
-            <div class="is-size-5 publication-authors" style="margin-top: 1.2rem;">
+            <div class="is-size-5 publication-authors" style="margin-top: 1rem;">
               <span class="author-block">
                 <a href="https://happyeureka.github.io/" target="_blank">Hanqing Yang</a><sup>1</sup>,
               </span>
@@ -239,6 +351,13 @@
                 </a>
               </span>
               <span class="link-block">
+                <a href="figs/coop2-neurips-2026-poster.pdf" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-image"></i></span>
+                  <span>Poster</span>
+                </a>
+              </span>
+              <span class="link-block">
                 <a href="https://github.com/HappyEureka/coop2-llm-mas" target="_blank"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fab fa-github"></i></span>
@@ -255,11 +374,11 @@
             </div>
 
             <div class="toc" style="margin-top: 1.4rem;">
-              <a class="pill" href="#overview">Overview</a>
-              <a class="pill" href="#framework">Agent Dynamics</a>
-              <a class="pill" href="#tasks">Cooperative Tasks</a>
-              <a class="pill" href="#metrics">Observing Cooperation</a>
-              <a class="pill" href="#repair">Using the Formulation</a>
+              <a class="pill" href="#defining">Defining</a>
+              <a class="pill" href="#observing">Observing</a>
+              <a class="pill" href="#repairing">Repairing</a>
+              <a class="pill" href="#environments">Environments</a>
+              <a class="pill" href="#results">Results</a>
             </div>
 
           </div>
@@ -268,10 +387,20 @@
     </div>
   </section>
 
-  <!-- TEASER VIDEO -->
-  <section class="section" id="video" style="padding-bottom: 1rem;">
+  <!-- THE STORY, THEN THE VIDEO -->
+  <section class="section" id="video">
     <div class="container is-max-desktop">
-      <div class="teaser-video">
+      <p class="hero-question has-text-centered">
+        We expect <strong>many hands</strong> to make <em class="light">light</em>&nbsp;work, but this is often not the case in practice,
+        especially when those hands belong to <strong>LLM agents</strong>.
+      </p>
+      <p class="hero-answer has-text-centered">
+        What makes LLM agents interesting is their ability to <em>improvise</em> when cooperation is not fully specified,
+        deciding <em>whom</em> to communicate with, <em>when</em>, and <em>what</em> to exchange. Yet this flexibility leaves the cooperation
+        process largely a <strong>black box</strong>, making it difficult to understand when and why many hands end up making
+        <em class="heavy">heavier</em>&nbsp;work.
+      </p>
+      <div class="teaser-video" style="margin-top: 1.6rem;">
         <video controls playsinline preload="metadata" poster="figs/coop2-in-5-minutes-poster.jpg">
           <source src="figs/coop2-in-5-minutes.mp4" type="video/mp4" />
           Your browser does not play this video. <a href="figs/coop2-in-5-minutes.mp4">Download it</a> instead.
@@ -281,388 +410,203 @@
     </div>
   </section>
 
-  <!-- DEMO TEASER -->
-  <section class="section" id="benchmark">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered section-title">Two Cooperative Environments for LLM Agents</h2>
-
-      <div class="columns is-vcentered" style="margin-bottom: 2rem;">
-        <div class="column is-5">
-          <h3 class="title is-4">MA-Crafter</h3>
-          <p class="mini">
-            Multi-agent open-world survival where each agent sees only part of the environment and resources unlock progressively
-            more advanced tools. Cooperative tasks center on resource collection and crafting.
-          </p>
-          <details class="technical-details">
-            <summary>Tools for agents</summary>
-            <div class="technical-body" style="overflow-x: auto;">
-            <table style="width:100%; border-collapse: collapse; font-size: 0.73rem; line-height: 1.3;">
-              <thead>
-                <tr style="border-bottom: 1.5px solid rgba(0,0,0,0.12); text-align: left;">
-                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em; white-space: nowrap;">Action Concept</th>
-                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em;">Inputs</th>
-                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em;">Effect</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>noop</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>steps</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Do nothing for <em>steps</em> steps.</td></tr>
-                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>move</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>dir, steps</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Move left/right/up/down.</td></tr>
-                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>collect</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>resource</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Collect; all qualifying agents receive it.</td></tr>
-                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>craft</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>item</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Craft at a tool station; requires enough nearby agents to use <code>craft</code> simultaneously. Resources are consumed from the designated leader's inventory; all participating agents receive the crafted item.</td></tr>
-                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>sleep</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);">-</td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Recover energy.</td></tr>
-                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>place</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>object</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Place an object in the world.</td></tr>
-                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>share</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>id, item, qty</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Transfer resources to another agent.</td></tr>
-                <tr style="background: rgba(0,0,0,0.015);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>navigate</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>target, id</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Move automatically to a target, stopping after 64 steps.</td></tr>
-              </tbody>
-            </table>
-            </div>
-          </details>
-        </div>
-        <div class="column is-8">
-          <div class="figure">
-            <img src="coop2_data/macrafter_gpt_3agents_30steps_lv1_debate.gif" alt="MA-Crafter demo" style="width:100%; display:block;" />
-            <div class="cap">
-              <strong>MA-Crafter.</strong> Open-world cooperative collection and crafting where tasks require enough participating agents and the right tools.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="columns is-vcentered">
-        <div class="column is-7">
-          <div class="figure">
-            <img src="coop2_data/CUBE_ds_3agents_30steps_lv1_debate_20260129_104617.gif" alt="CUBE demo" style="width:100%; display:block;" />
-            <div class="cap">
-              <strong>CUBE.</strong> Grid-world cooperative block pushing with collisions and minimum team sizes for heavier blocks.
-            </div>
-          </div>
-        </div>
-        <div class="column is-5">
-          <h3 class="title is-4">CUBE</h3>
-          <p class="mini">
-            Block-pushing grid world where block weight determines size and how many agents must push simultaneously
-            from the same side. This exposes failures of spatial alignment and timing.
-          </p>
-          <details class="technical-details">
-            <summary>Tools for agents</summary>
-            <div class="technical-body" style="overflow-x: auto;">
-            <table style="width:100%; border-collapse: collapse; font-size: 0.73rem; line-height: 1.3;">
-              <thead>
-                <tr style="border-bottom: 1.5px solid rgba(0,0,0,0.12); text-align: left;">
-                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em; white-space: nowrap;">Action Concept</th>
-                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em;">Inputs</th>
-                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em;">Effect</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>move</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>dir, steps</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Move in direction for <em>steps</em> steps.</td></tr>
-                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>wait</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>steps</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Idle for <em>steps</em> steps (STAY).</td></tr>
-                <tr><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>push</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>block, steps</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Push; succeeds only if a sufficient number of agents align on the same face and their combined force meets or exceeds the (possibly chained) block weight, with a free destination cell.</td></tr>
-              </tbody>
-            </table>
-            </div>
-          </details>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
+  <!-- OVERVIEW -->
   <section class="section hero is-light" id="overview">
     <div class="container is-max-desktop">
-      <div class="columns">
-        <div class="column">
-          <h2 class="title is-3 section-title">COOP<sup>2</sup> Overview</h2>
-          <div class="content">
-            <p class="is-size-5">
-              Does everything done by multiple agents count as cooperation? What separates a group from a team?
-              And does cooperation mean something different for LLM agents?
-            </p>
-            <p>
-              <strong>COOP<sup>2</sup></strong> formalizes cooperation from two connected sides: <strong>what a cooperative task requires</strong>
-              and the <strong>dynamics of multiple LLM agents</strong> working toward it. On the task side, progress is guarded by constraints
-              that agents must jointly satisfy. On the agent side, agents reason, communicate, and use tools in a cognitive (symbolic) space
-              while acting in a primitive space grounded in the environment. Aligning the two makes cooperation observable. To our knowledge,
-              COOP<sup>2</sup> is the first framework to formalize both sides together.
-            </p>
-            <div style="margin-top: 1rem;">
-              <span class="tagish">Cognitive-Primitive Interface</span>
-              <span class="tagish">Multi-Agent Environment Interaction Loop</span>
-              <span class="tagish">Cooperative Task Requirements</span>
-              <span class="tagish">COOP<sup>2</sup>-Repair</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="columns">
-        <div class="column">
-          <div class="figure">
-            <img src="figs/overview.png" alt="Figure 1: COOP2 overview" style="width:100%; display:block;" />
-            <div class="cap">
-              <strong>COOP<sup>2</sup> at a glance.</strong> A cognitive-primitive interface couples symbolic agent activity with environment transitions.
-              Four constraint types describe observable prerequisites for task progress. Aligning these task requirements with agent
-              dynamics makes cooperation observable over time; the same signals can also support a general repair flow.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="columns is-multiline" style="margin-top: 1.25rem;">
-        <div class="column is-one-third">
-          <div class="card rounded">
-            <div class="card-content">
-              <p class="title is-5">Cognitive-primitive dynamics</p>
-              <p class="mini">
-                Formalizes two coupled layers: how agents reason, plan, communicate, interrupt, and replan; and how grounded actions change environment and task states.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="column is-one-third">
-          <div class="card rounded">
-            <div class="card-content">
-              <p class="title is-5">Cooperative task requirements</p>
-              <p class="mini">
-                Defines what makes a task cooperative: progress depends on agents jointly satisfying temporal, spatial, participation, capability, and dependency constraints.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="column is-one-third">
-          <div class="card rounded">
-            <div class="card-content">
-              <p class="title is-5">Observable cooperation progress</p>
-              <p class="mini">
-                Aligning agent dynamics with cooperative task requirements shows how plans, messages, and grounded actions satisfy or violate what the task needs over time.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <h2 class="title is-3 has-text-centered section-title has-lead">
+        COOP<sup>2</sup> makes cooperation an explicit, observable process
+      </h2>
+      <p class="section-lead has-text-centered">
+        We characterize cooperative agents as not only reasoning and acting individually, but also waiting,
+        communicating, and interrupting one another as part of a team. We design tasks that explicitly require
+        cooperation, allowing us to attribute failures to agents' behaviors. Our goal is to make the cooperation
+        process itself a direct object of observation and evaluation.
+      </p>
     </div>
   </section>
 
-  <!-- FRAMEWORK -->
-  <section class="section" id="framework">
+  <!-- DEFINING -->
+  <section class="section" id="defining">
     <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered section-title">Why Are LLM Agents Different?</h2>
+      <h2 class="title is-3 has-text-centered section-title has-lead">Defining</h2>
+      <p class="section-lead has-text-centered">What interactions occur among LLM agents?</p>
 
-      <!-- Dual clock intro: text left, fig2 right -->
-      <div class="columns is-vcentered" style="margin-bottom: 1.5rem;">
-        <div class="column is-5">
-          <p class="mini" style="margin-bottom: 0.85rem;">
-            Components in distributed systems and policy-based agents in multi-agent reinforcement learning are typically observed through
-            actions and state transitions in a common operational space. LLM agents add a high-level natural-language symbolic space where
-            they reason, plan, communicate, interrupt, and revise. COOP<sup>2</sup> couples this cognitive layer to grounded environment
-            dynamics through the <strong>Cognitive-Primitive Interface</strong> and <strong>Multi-Agent Environment Interaction Loop (MAEIL)</strong>.
-          </p>
-          <details class="technical-details formulation-details">
-            <summary>Aligning cognitive and environment clocks</summary>
-            <div class="technical-body" style="display: flex; flex-direction: column; gap: 0.5rem;">
-              <div style="border-radius: 8px; border: 1px solid rgba(37,99,235,0.2); background: rgba(37,99,235,0.04); padding: 0.6rem 0.85rem;">
-                <p class="mini" style="margin: 0;"><strong style="color: var(--accent);">Cognitive clock $\hat t$</strong> - runs freely between environment steps. Governs reasoning ($\mathsf{R}$), interruption ($\mathsf{I}$), messaging, and plan generation. Advances as many times as needed before any primitive action is taken.</p>
-              </div>
-              <div style="border-radius: 8px; border: 1px solid rgba(16,185,129,0.2); background: rgba(16,185,129,0.04); padding: 0.6rem 0.85rem;">
-                <p class="mini" style="margin: 0;"><strong style="color: #059669;">Environment clock $t$</strong> - advances only when <em>all</em> agents have committed a plan and entered $\mathsf{W}$. Governs primitive execution ($\mathsf{X}$) and state transitions $s_t \to s_{t+1}$.</p>
-              </div>
-              <p class="mini" style="margin: 0;">
-                This decoupling lets agents think and communicate asynchronously at their own pace, while the shared environment advances at synchronized step boundaries.
-              </p>
-            </div>
-          </details>
+      <div class="figure narrow">
+        <div class="scoped">
+          <img src="figs/agent.png" alt="An LLM agent: communication tools send to and receive from a communication environment, environment tools act on and observe a primitive environment, and the LLM reasons over its context to select tools"
+               width="2172" height="724" loading="lazy" />
+          <div class="brace" aria-hidden="true" style="margin-left: 29.95%; width: 69.64%;"><span></span><span></span><span></span><span></span></div>
+          <p class="scope" style="margin-left: 29.53%;"><strong>LLM agent<span class="colon">:</span></strong> ReAct abstracts a single LLM agent using two states</p>
+          <div class="brace" aria-hidden="true" style="margin-left: 0.35%; width: 99.24%;"><span></span><span></span><span></span><span></span></div>
+          <p class="scope"><strong>Multi-agent system<span class="colon">:</span></strong> each agent interacts with the environment, but also with other agents</p>
         </div>
-        <div class="column is-7">
-          <div class="figure">
-            <img src="figs/plan-progression.png" alt="Figure 2: cognitive and environment clock alignment" style="width:100%; display:block;" />
-            <div class="cap">
-              <strong>Cognitive and environment clocks.</strong> Plans may be generated, resumed, interrupted, or terminated while primitive execution advances only after agents commit executable plans.
-            </div>
+      </div>
+
+      <div class="columns is-multiline" style="margin-top: 0.75rem;">
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="term">
+            <p class="name">Two clocks</p>
+            <p class="mini">
+              On the <span class="clock-c">cognitive clock ($\hat t$)</span>, agents think and talk.
+              On the <span class="clock-e">environment clock ($t$)</span>, agents act.
+            </p>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="term">
+            <p class="name">Four interaction stages</p>
+            <p class="mini">
+              An agent reasons <span class="stage">R</span> to make a plan, executes <span class="stage x">X</span> it,
+              waits <span class="stage">W</span> for others, or gets interrupted <span class="stage">I</span>.
+            </p>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="term">
+            <p class="name">Tool call</p>
+            <p class="mini">
+              A tool call may be realized in multiple environment steps: <code>move(right, 3)</code> takes three.
+            </p>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="term">
+            <p class="name">Plan</p>
+            <p class="mini">
+              A task specification followed by tool calls: <code>get wood</code>, then <code>move(right, 3)</code> and
+              <code>collect(tree#3)</code>.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Two-column: cognitive-primitive left, MAEIL right -->
-      <div class="columns framework-pair" style="gap: 0.5rem;">
-
-        <!-- LEFT: Cognitive-primitive -->
-        <div class="column is-6">
-          <h3 class="title is-5" style="margin-bottom: 0.5rem;">Cognitive-Primitive Interface</h3>
-          <p class="mini" style="margin-bottom: 0.6rem;">
-            LLM agents operate naturally over <strong>high-level symbolic decisions</strong>, while task progress depends on
-            grounded actions in a lower-level environment. COOP<sup>2</sup> formally couples these two layers so that
-            reasoning and communication can be studied in relation to actual task progress. Each tool operation is grounded
-            into primitive actions and aligned with the environment clock.
-          </p>
-
-          <details class="technical-details formulation-details">
-            <summary>Environment states, clocks, and grounding</summary>
-            <div class="technical-body" style="display: flex; flex-direction: column; gap: 0.45rem;">
-            <p class="mini" style="margin: 0;">
-              <strong>Primitive layer</strong> indexes environment steps by $t\in\mathbb{T}$ and decomposes state into active tasks, task states, and other environment variables:
-            </p>
-            <div style="margin: 0;">$$s_t=(\mathcal{G}_t,\{x_{g,t}\}_{g\in\mathcal{G}_t},s_t^-)$$</div>
-            <p class="mini" style="margin: 0;">Joint primitive actions may complete active tasks, activate new tasks, or modify existing task states.</p>
-
-            <p class="mini" style="margin: 0;">
-              <strong>Cognitive layer</strong> captures each agent's interaction stage and committed symbolic plan. At cognitive time $\hat t$, agent $i$ holds:
-            </p>
-            <div style="margin: 0;">$$\hat x_{i,\hat t}=(\hat Q_{i,\hat t},\hat\pi_{i,\hat t}),\quad \hat Q_{i,\hat t}\in\{\mathsf{R},\mathsf{W},\mathsf{X},\mathsf{I}\}$$</div>
-            <p class="mini" style="margin: 0;">The plan $\hat\pi_{i,\hat t}$ stores a task specification and a sequence of tool operations $\hat a_i(\theta_i)$.</p>
-
-            <p class="mini" style="margin: 0;">
-              The clock alignment $\kappa:\hat{\mathbb{T}}\to\mathbb{T}$ maps cognitive activity to primitive steps. For each interval $\mathcal{I}_t$,
-              COOP<sup>2</sup> records cognitive activity $\hat X_{\mathcal{I}_t}$ and communication events $\hat M_{\mathcal{I}_t}$:
-            </p>
-            <div style="margin: 0;">$$\hat X_{\mathcal{I}_t}=\{\hat x_{i,\tau}\}_{i\in I,\tau\in\mathcal{I}_t},\quad \hat M_{\mathcal{I}_t}=\{m_\tau\}_{\tau\in\mathcal{I}_t}$$</div>
-            <p class="mini" style="margin: 0;">Each message includes a sender, recipient set, and payload, making coordination and interruption part of the trace.</p>
-
-            <p class="mini" style="margin: 0;">
-              <strong>Grounding $\Gamma$</strong> bridges the two layers by unrolling tool operations into primitive actions conditioned on state and recent interaction:
-            </p>
-            <div style="margin: 0;">$$\bigl(\{a_{i,\tau}\}_{\tau=t:t'},t'\bigr)\sim P_{\Gamma}\bigl(\cdot\mid \hat a_i(\theta_i),s_t,\hat X_{\mathcal{I}_t},\hat M_{\mathcal{I}_t}\bigr)$$</div>
-            </div>
-          </details>
-        </div>
-
-        <!-- RIGHT: MAEIL -->
-        <div class="column is-6">
-          <h3 class="title is-5" style="margin-bottom: 0.5rem;">Multi-Agent Environment Interaction Loop (MAEIL)</h3>
-          <p class="mini" style="margin-bottom: 0.6rem;">
-            MAEIL formalizes the <strong>agent-side cooperative dynamics</strong> through explicit interaction stages that capture both agent-to-agent activity (reasoning, messaging, interruption) and agent-to-environment activity (joint execution, embodied interaction).
-            An agent is <strong>ready</strong> when it has a committed plan and is not in active conversation with others. The environment advances only once <em>all</em> agents are simultaneously ready.
-          </p>
-
-          <details class="technical-details formulation-details">
-            <summary>Agent interaction states and transitions</summary>
-            <div class="technical-body" style="display: flex; flex-direction: column; gap: 0.5rem;">
-
-            <div style="border-radius: 8px; border: 1px solid rgba(0,0,0,0.06); background: #fafafa; padding: 0.65rem 1rem; opacity: 0.8;">
-              <p style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(0,0,0,0.28); margin-bottom: 0.25rem;">Step 1 - Single agent</p>
-              <p class="mini" style="margin-bottom: 0.25rem; color: rgba(0,0,0,0.6);">Alternates between <strong>Reason (R)</strong> - freely reason and plan - and <strong>Execute (X)</strong> - run primitive actions.</p>
-              <p style="font-size: 0.88rem; margin: 0; color: rgba(0,0,0,0.6);"><span class="tagish" style="opacity:0.7;">R</span> &nbsp;&lt;-&gt;&nbsp; <span class="tagish" style="opacity:0.7;">X</span></p>
-            </div>
-
-            <div style="border-radius: 8px; border: 1px solid rgba(0,0,0,0.06); background: #fafafa; padding: 0.65rem 1rem; opacity: 0.8;">
-              <p style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(0,0,0,0.28); margin-bottom: 0.25rem;">Step 2 - Multi-agent, no communication</p>
-              <p class="mini" style="margin-bottom: 0.25rem; color: rgba(0,0,0,0.6);"><strong>Wait (W)</strong> added - an agent enters W (ready) when it has a committed plan and is not in active conversation with others. The environment only advances once all agents are ready.</p>
-              <p style="font-size: 0.88rem; margin: 0; color: rgba(0,0,0,0.6);">
-                <span class="tagish" style="opacity:0.7;">R</span>, <span class="tagish" style="opacity:0.7;">X</span> &nbsp;-&gt;&nbsp;
-                <span class="tagish" style="background:rgba(234,179,8,0.10); color:#92400e; border-color:rgba(234,179,8,0.3); opacity:0.7;">W</span>
-                &nbsp;-&gt;&nbsp; <span class="tagish" style="opacity:0.7;">X</span>
-                <span class="mini" style="margin-left:0.3rem;">(all ready)</span>
-              </p>
-            </div>
-
-            <div style="border-radius: 8px; border: 2px solid rgba(37,99,235,0.3); background: rgba(37,99,235,0.04); padding: 0.75rem 1rem; box-shadow: 0 2px 12px rgba(37,99,235,0.08);">
-              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom: 0.35rem;">
-                <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 0;">Multi-agent with communication</p>
-              </div>
-              <p class="mini" style="margin-bottom: 0.3rem;"><strong>Interrupt (I)</strong> added. Agents in R or I may send; any stage may receive:</p>
-              <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">
-                <span style="color:rgba(0,0,0,0.45); font-size:0.8rem;">sender:</span>
-                <span class="tagish">R</span>, <span class="tagish" style="background:rgba(220,38,38,0.08); color:#dc2626; border-color:rgba(220,38,38,0.25);">I</span>
-                &nbsp;<span style="color:#dc2626;">--msg--&gt;</span>&nbsp;
-                <span class="tagish">R</span>, <span class="tagish">X</span>,
-                <span class="tagish" style="background:rgba(234,179,8,0.10); color:#92400e; border-color:rgba(234,179,8,0.3);">W</span>,
-                <span class="tagish" style="background:rgba(220,38,38,0.08); color:#dc2626; border-color:rgba(220,38,38,0.25);">I</span>
-                <span style="color:rgba(0,0,0,0.45); font-size:0.8rem;">:receiver</span>
-              </p>
-              <p class="mini" style="margin-bottom: 0.3rem;">Message arrival interrupts W or X, triggering replanning before re-entering W:</p>
-              <p style="font-size: 0.9rem; margin: 0;">
-                <span class="tagish">W</span>, <span class="tagish">X</span>
-                &nbsp;<span style="color:#dc2626;">--msg--&gt;</span>&nbsp;
-                <span class="tagish" style="background:rgba(220,38,38,0.08); color:#dc2626; border-color:rgba(220,38,38,0.25);">I</span>
-                &nbsp;<span style="color:rgba(0,0,0,0.4);">--ready--&gt;</span>&nbsp;
-                <span class="tagish" style="background:rgba(234,179,8,0.10); color:#92400e; border-color:rgba(234,179,8,0.3);">W</span>
-              </p>
-            </div>
-
-            </div>
-          </details>
-        </div>
-      </div>
-
-      <details class="technical-details formulation-details" style="margin-top: 1.25rem;">
-        <summary>Example: Walking Through the Cognitive-Primitive Cycle</summary>
+      <details class="technical-details formulation-details">
+        <summary>Stage transitions</summary>
         <div class="technical-body">
-          <p class="mini" style="margin-bottom: 0.75rem;">
-            Consider three agents collaborating to push a block. Let $\mathcal{I}_t$ denote a cognitive interval during which primitive
-            time remains fixed at environment state $s_t$.
+          <p class="mini">
+            <strong>Single agent.</strong> The agent alternates between a reasoning stage $\mathsf{R}$ and an execution stage
+            $\mathsf{X}$. It executes a plan in the environment and returns to reasoning once execution completes.
           </p>
-          <ol class="mini" style="margin: 0 0 0 1.2rem;">
-            <li style="margin-bottom: 0.65rem;">
-              <strong>$\mathsf{C}[\mathcal{I}_t]\to\mathsf{P}_t$.</strong>
-              Agents reason, communicate, and revise cognitive-time plans $\hat\pi_{i,\hat t}$ while the environment remains at $s_t$.
-              Once every agent commits an active plan, the latest plans become step-aligned plans $\hat\pi_{i,t}$, and grounding $\Gamma$
-              produces the joint primitive action $a_t$.
-            </li>
-            <li style="margin-bottom: 0.65rem;">
-              <strong>$\mathsf{P}_t\to\mathsf{P}_{t+1}$.</strong>
-              Executing $a_t$ produces $s_{t+1}$. Each plan is updated by $U_i$; if all plans remain active and no message interrupts
-              execution, the system continues at the next primitive step.
-            </li>
-            <li style="margin-bottom: 0.65rem;">
-              <strong>$\mathsf{P}_{t+1}\to\mathsf{C}[\mathcal{I}_{t+2}]$.</strong>
-              Suppose an agent's movement fails because its path is blocked. Its plan terminates, so the system returns to the cognitive
-              layer where that agent can replan and contact teammates.
-            </li>
-            <li>
-              <strong>$\mathsf{C}[\mathcal{I}_{t+2}]\to\mathsf{P}_{t+2}$.</strong>
-              Once all agents again hold active plans, their latest cognitive-time plans become step-aligned and grounded execution resumes.
-            </li>
-          </ol>
-          <div style="margin-top: 0.8rem;">$$\mathsf{C}[\mathcal{I}_t]\to\mathsf{P}_t\to\mathsf{P}_{t+1}\to\mathsf{C}[\mathcal{I}_{t+2}]\to\mathsf{P}_{t+2}$$</div>
+          <p class="mini" style="margin-top: 0.7rem;">
+            <strong>Multiple agents.</strong> The environment advances only when all agents maintain an active plan, so an agent
+            that has committed its plan but is waiting for others moves to a wait stage $\mathsf{W}$:
+          </p>
+          $$i:\ \{\mathsf{R},\mathsf{X}\}\ \xrightarrow{\ \exists\, i\in I_{\text{active}}:\ \neg\text{Ready}\ }\ \mathsf{W}\ \xrightarrow{\ \forall\, i\in I_{\text{active}}:\ \text{Ready}\ }\ \mathsf{X}$$
+          <p class="mini" style="margin-top: 0.7rem;">
+            <strong>With communication.</strong> Agents in stages $\mathsf{R}$ and $\mathsf{I}$ may send messages, while agents in
+            any stage may receive them:
+          </p>
+          $$i_2:\ \{\mathsf{R},\mathsf{I}\}\ \xRightarrow{\ \text{MSG}_{i_2\to i_1}(\hat t)\ }\ i_1:\ \{\mathsf{R},\mathsf{X},\mathsf{W},\mathsf{I}\}$$
+          <p class="mini">
+            A message arrival interrupts waiting or execution and moves the agent to an interrupt stage $\mathsf{I}$. After
+            processing the message, the agent enters $\mathsf{W}$ once it maintains an active plan, either by resuming the previous
+            plan or by committing a new one:
+          </p>
+          $$i_1:\ \{\mathsf{W},\mathsf{X}\}\ \xrightarrow{\ \text{MSG}_{i_2\to i_1}(\hat t)\ }\ \mathsf{I}\ \xrightarrow{\ \text{READY}(i_1,\hat t')\ }\ \mathsf{W}$$
         </div>
       </details>
 
-    </div>
-  </section>
-
-  <!-- TASK DESIGN -->
-  <section class="section hero is-light" id="tasks">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered section-title">What Makes a Task Cooperative?</h2>
-
-      <!-- Intro paragraph full width -->
-      <div class="columns">
-        <div class="column">
-          <p class="mini" style="margin-bottom: 0.7rem;">
-            COOP<sup>2</sup> defines a cooperative task by what agents must jointly satisfy for it to progress. A task is
-            cooperative when its state transitions are guarded by requirements that depend on coordinated capabilities
-            and actions. Four constraint types specify the cooperation that is needed:
+      <details class="technical-details formulation-details">
+        <summary>Cognitive-primitive interface</summary>
+        <div class="technical-body">
+          <p class="mini">
+            COOP<sup>2</sup> models two coupled layers: a cognitive layer, indexed by the cognitive clock $\hat t$, where agents
+            reason, communicate, and update plans; and a primitive layer, indexed by the primitive clock $t$, where environment
+            actions and task-state changes occur.
           </p>
-          <ul class="mini" style="margin-bottom: 0.7rem;">
-            <li><strong>Temporal:</strong> actions must occur within the required window, often simultaneously.</li>
-            <li><strong>Spatial or relational:</strong> agents must occupy the required locations or relations.</li>
-            <li><strong>Participation or capability:</strong> enough agents with the needed capabilities must participate.</li>
-            <li><strong>Dependency:</strong> prerequisites, tools, resources, or subtasks must be available before progress is possible.</li>
-          </ul>
-          <p class="mini" style="margin-bottom: 0.7rem;">
-            These four types form a flexible, non-exhaustive vocabulary. Each task uses only the constraints that apply, and other
-            environment factors may still affect whether progress occurs.
+          <p class="mini" style="margin-top: 0.7rem;">
+            <strong>Primitive layer.</strong> The primitive state holds the active task set $\mathcal{G}_t$, the state $x_{g,t}$ of
+            each task, and other environment variables $s_t^-$. A joint primitive action, resulting from agents' executed tool calls,
+            may complete, activate, or modify tasks.
           </p>
-          <details class="technical-details formulation-details">
-            <summary>Formulation and environment instantiations</summary>
-            <div class="technical-body">
-              <p class="mini" style="margin-bottom: 0.5rem;">
-                <strong>General formulation.</strong> For each active task $g\in\mathcal{G}_t$, the task state $x_{g,t}$, participating agents $\mathcal{I}_{g,t}$,
-                and capability state $Z_{g,t}=\{z_{i,t}\}_{i\in\mathcal{I}_{g,t}}$ induce constraint likelihoods:
-              </p>
-              $$p^c_{g,t}=\Pr\!\left(C^c_{g,t}\mid x_{g,t},Z_{g,t}\right),\quad c\in\mathcal{C}_g=\{\Delta t,\Delta\ell,n,d\}$$
-              <p class="mini" style="margin-bottom: 0.5rem;">
-                The task-level cooperation process evolves over the active span of each task, while the episode-level record aligns
-                cognitive activity, messages, primitive actions, and cooperative state transitions:
-              </p>
-              $$\phi_{g,t}=(x_{g,t},\mathcal{I}_{g,t},Z_{g,t},\{p^c_{g,t}\}_{c\in\mathcal{C}_g}),\quad
-              L_t=(\hat X_{\mathcal{I}_t},\hat M_{\mathcal{I}_t},a_t,\Phi_t,\Phi_{t+1})$$
-              <p class="mini" style="margin-top: 0.5rem; margin-bottom: 0.6rem;"><strong>Across environments.</strong> The table maps the general constraint categories to each domain:</p>
-              <div style="overflow-x: auto;">
+          $$s_t=(\mathcal{G}_t,\{x_{g,t}\}_{g\in\mathcal{G}_t},s_t^-),\qquad a_t=(a_{1,t},\dots,a_{n,t})$$
+          <p class="mini" style="margin-top: 0.7rem;">
+            <strong>Cognitive layer.</strong> The cognitive state of agent $i$ holds its stage and its plan: the intended task
+            specification $\hat\rho_{\hat\pi}$ and a sequence of tool operations aimed at completing it. A message
+            $\hat m=(i,J,p)$ has a sender, a recipient set, and content.
+          </p>
+          $$\hat x_{i,\hat t}=(\hat Q_{i,\hat t},\hat\pi_{i,\hat t}),\qquad \hat Q_{i,\hat t}\in\{\mathsf{R},\mathsf{W},\mathsf{X},\mathsf{I}\},\qquad \hat\pi_{i,\hat t}=\bigl(\hat\rho_{\hat\pi},[\hat a_{i,1}(\hat\theta_{i,1}),\hat a_{i,2}(\hat\theta_{i,2}),\dots]\bigr)$$
+          <p class="mini" style="margin-top: 0.7rem;">
+            <strong>Clock alignment.</strong> The cognitive interval $\mathcal{I}_t$ between primitive steps aligns agent activity
+            $\hat X_{\mathcal{I}_t}$ and messages $\hat M_{\mathcal{I}_t}$ with the transition $s_t\to s_{t+1}$.
+          </p>
+          $$\kappa(\hat t)=\max\{t\in\mathbb{T}: t\preceq\hat t\},\qquad \mathcal{I}_t=[\hat t_t,\hat t_{t+1})$$
+          <p class="mini" style="margin-top: 0.7rem;">
+            <strong>Tools as a bridge.</strong> Environment tools are selected in the cognitive layer but realized in the primitive
+            layer. Each tool has a controller $\Gamma$ that translates it into primitive actions. Since execution depends on the
+            evolving environment state, the finish time $t'$ may be unknown in advance.
+          </p>
+          $$\bigl(\{a_{i,\tau}\}_{\tau=t:t'},t'\bigr)\sim P_{\Gamma}\bigl(\cdot\mid \hat a_i(\hat\theta_i),s_t,\hat X_{\mathcal{I}_t},\hat M_{\mathcal{I}_t}\bigr),\qquad t'\ge t$$
+          <p class="mini" style="margin-top: 0.7rem;">
+            <strong>Layer transitions.</strong> Primitive execution begins once all agents have committed active plans. When a plan
+            terminates or a message arrives, affected agents return to cognitive processing, while others retain their plans.
+          </p>
+          $$\mathsf{C}\to\mathsf{P}\iff\forall i\in I,\ \mathrm{Active}(\hat\pi_{i,t}),\qquad \mathsf{P}\to\mathsf{C}\iff\{i\in I:\neg\mathrm{Active}(\hat\pi_{i,t+1})\lor\mathrm{MSG}_i(\mathcal{I}_t)\}\neq\emptyset$$
+        </div>
+      </details>
+
+      <h3 class="title is-4 has-text-centered section-title has-lead subhead">Tasks with cooperative requirements</h3>
+      <p class="section-lead has-text-centered">
+        Cooperative requirements make cooperation necessary. A task's progress is guarded by four types of requirements,
+        with each task specifying only those that apply.
+      </p>
+
+      <div class="table-card">
+        <table class="req-table">
+          <thead>
+            <tr>
+              <th>Requirement</th>
+              <th>Collecting coal in MA-Crafter</th>
+              <th>Pushing block B2 in CUBE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>participation ($n$)</b><span>the number of agents and their capabilities</span></td>
+              <td>2 agents</td>
+              <td>2 agents</td>
+            </tr>
+            <tr>
+              <td><b>dependency ($d$)</b><span>prerequisites such as resources or tools</span></td>
+              <td>each agent has the required pickaxe</td>
+              <td>none</td>
+            </tr>
+            <tr>
+              <td><b>spatial ($\Delta\ell$)</b><span>where agents act</span></td>
+              <td>within distance 1 of the coal</td>
+              <td>adjacent to the left side of the block</td>
+            </tr>
+            <tr>
+              <td><b>temporal ($\Delta t$)</b><span>when agents act</span></td>
+              <td><code>collect</code> in the same step</td>
+              <td><code>push</code> in the same step</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="technical-details formulation-details">
+        <summary>Requirement formulation and environment instantiations</summary>
+        <div class="technical-body">
+          <p class="mini">
+            For each active task $g\in\mathcal{G}_t$, let $x_{g,t}$ denote its task state, $\mathcal{I}_{g,t}\subseteq I$ its
+            participating agents, and $Z_{g,t}=\{z_{i,t}\}_{i\in\mathcal{I}_{g,t}}$ their capability states. $C^c_{g,t}$ is task
+            $g$'s requirement of type $c$, and $p^c_{g,t}$ its satisfaction probability under the grounded joint action:
+          </p>
+          $$p^c_{g,t}=\Pr\!\left(C^c_{g,t}\mid x_{g,t},Z_{g,t},a_t\right),\qquad c\in\mathcal{C}_g\subseteq\{\Delta t,\Delta\ell,n,d\}$$
+          <p class="mini">
+            The four types capture common prerequisites for cooperation. They make cooperative conditions observable, although
+            satisfying all requirements does not guarantee progress, as other conditions in $s_t^-$ may still affect execution.
+          </p>
+          <p class="mini" style="margin: 0.8rem 0 0.6rem;">
+            <strong>Across environments.</strong> An agent counts as a valid participant of task $g$ only if it meets each
+            requirement below, and the participation threshold $p(g)$ sets how many agents must do so.
+          </p>
+          <div style="overflow-x: auto;">
             <table style="width:100%; border-collapse: collapse; font-size: 0.78rem; line-height: 1.5;">
               <thead>
                 <tr style="text-align: left;">
-                  <th style="padding: 0.4rem 0.7rem; color: rgba(0,0,0,0.4); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em; border-bottom: 2px solid rgba(0,0,0,0.08); width: 22%;">Constraint</th>
+                  <th style="padding: 0.4rem 0.7rem; color: rgba(0,0,0,0.4); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em; border-bottom: 2px solid rgba(0,0,0,0.08); width: 22%;">Requirement</th>
                   <th style="padding: 0.4rem 0.7rem; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.01em; background: rgba(37,99,235,0.07); color: #1d4ed8; border-bottom: 2px solid rgba(37,99,235,0.3); border-left: 3px solid rgba(37,99,235,0.4); width: 39%;">MA-Crafter</th>
                   <th style="padding: 0.4rem 0.7rem; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.01em; background: rgba(5,150,105,0.07); color: #065f46; border-bottom: 2px solid rgba(5,150,105,0.3); border-left: 3px solid rgba(5,150,105,0.4); width: 39%;">CUBE</th>
                 </tr>
@@ -690,96 +634,381 @@
                 </tr>
               </tbody>
             </table>
-              </div>
-            </div>
-          </details>
-          <details class="technical-details formulation-details">
-            <summary>Adapting COOP<sup>2</sup> to a new environment</summary>
-            <div class="technical-body">
-              <p class="mini" style="margin-bottom: 0.65rem;">
-                <strong>Shared across environments:</strong> the Cognitive-Primitive dynamics, MAEIL, the constraint interface,
-                the aligned process record, process-level metrics, and the repair protocol.
+          </div>
+          <p class="mini" style="margin-top: 0.8rem;">
+            <strong>A new environment.</strong> Applying COOP<sup>2</sup> to a new environment requires tools and controllers to ground
+            operations into primitive actions, and cooperative tasks with requirement checks. Less comprehensive requirements limit
+            feedback on cooperation without preventing COOP<sup>2</sup> from operating. The cognitive-primitive interface and MAEIL
+            stages are shared across environments.
+          </p>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- OBSERVING -->
+  <section class="section hero is-light" id="observing">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-title has-lead">Observing</h2>
+      <p class="section-lead has-text-centered">
+        COOP<sup>2</sup> captures the cooperation process through four interaction stages: reasoning <span class="stage">R</span>,
+        executing <span class="stage x">X</span>, waiting <span class="stage">W</span>, and interrupting <span class="stage">I</span>,
+        making cooperation directly observable and measurable.
+      </p>
+
+      <div class="figure">
+        <img src="figs/stages.png" alt="Three agents over the environment clock and the cognitive clock: their plans, their stages R, X, W and I, and the messages they send and receive"
+             width="1892" height="948" loading="lazy" />
+        <div class="cap">
+          <strong>The Multi-Agent Environment Interaction Loop (MAEIL).</strong> Left: a single agent alternates between
+          reasoning and executing. Middle: with several agents, those with committed plans wait until all have committed plans.
+          Right: with communication, A2's plan fails and its messages interrupt the others, so A1 resumes its plan and A3 revises its own.
+        </div>
+      </div>
+
+      <h3 class="title is-4 has-text-centered section-title has-lead subhead">Evaluating cooperation</h3>
+      <p class="section-lead has-text-centered">
+        MAEIL distinguishes coordination activity from grounded execution, allowing us to evaluate cooperation overhead and quality.
+      </p>
+
+      <div class="columns">
+        <div class="column is-half">
+          <div class="card rounded" style="height: 100%;">
+            <div class="card-content">
+              <p class="title is-5" style="margin-bottom: 0.7rem;">
+                <span class="stage">R</span> <span class="stage">W</span> <span class="stage">I</span>&nbsp; Cooperation overhead
               </p>
-              <p class="mini" style="margin-bottom: 0.65rem;">
-                <strong>Specified for each environment:</strong> tools and their primitive-action controllers, cooperative task definitions,
-                the domain-specific instantiation of the applicable constraint categories, and a constraint estimator when
-                COOP<sup>2</sup>-Repair is used.
-              </p>
-              <p class="mini" style="margin: 0;">
-                Missing constraints do not prevent the environment or agents from running, but COOP<sup>2</sup> cannot diagnose requirements
-                that have not been specified.
-              </p>
-            </div>
-          </details>
-          <div class="figure" style="margin-top: 1.25rem;">
-            <img src="figs/environments.png" alt="Cooperative task requirements in CUBE and MA-Crafter" style="width:100%; display:block;" />
-            <div class="cap">
-              <strong>Across environments.</strong> CUBE emphasizes spatial alignment and simultaneous pushing; MA-Crafter emphasizes acquiring capabilities, satisfying dependencies, and collecting resources together.
+              <ul class="measures">
+                <li>Plans per agent</li>
+                <li>Messages</li>
+                <li>Interruptions</li>
+                <li>Decision time <span>· wall-clock time spent reasoning or interrupted</span></li>
+              </ul>
             </div>
           </div>
-          <!-- <p class="mini" style="margin-top: 0.6rem;">
-            Difficulty scales by tightening $p(g)$ and constraint windows while preserving task structure.
-          </p> -->
+        </div>
+        <div class="column is-half">
+          <div class="card rounded" style="height: 100%;">
+            <div class="card-content">
+              <p class="title is-5" style="margin-bottom: 0.7rem;">
+                <span class="stage x">X</span>&nbsp; Cooperation quality
+              </p>
+              <ul class="measures">
+                <li>Score <span>· rewards from completed tasks, higher for more challenging ones</span></li>
+                <li>Steps and score per step</li>
+                <li>Requirement violations <span>· by type, measured at task attempts</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details class="technical-details formulation-details">
+        <summary>Interaction trace and metrics</summary>
+        <div class="technical-body">
+          <p class="mini">
+            <strong>Task progress and cooperative requirements.</strong> Task-state transitions are related to requirement satisfaction
+            under grounded joint actions, and each task has a cooperative state over its active span, from generation to completion,
+            failure, or removal:
+          </p>
+          $$x_{g,t+1}\sim\Pr\bigl(\cdot\mid x_{g,t},a_t,\{p^c_{g,t}\}_{c\in\mathcal{C}_g}\bigr),\qquad \phi_{g,t}=(x_{g,t},\mathcal{I}_{g,t},Z_{g,t},\{p^c_{g,t}\}_{c\in\mathcal{C}_g})$$
+          <p class="mini">
+            <strong>Interaction trace.</strong> Let $\Phi_t=(\mathcal{G}_t,\{\phi_{g,t}\}_{g\in\mathcal{G}_t})$ collect the cooperative
+            states of all active tasks. The trace aligns agent activity and messages with primitive actions:
+          </p>
+          $$L_t=(\hat X_{\mathcal{I}_t},\hat M_{\mathcal{I}_t},a_t,\Phi_t,\Phi_{t+1})$$
+          <p class="mini">
+            $L_t$ connects the cognitive layer, including agent states and messages, to the primitive layer, including joint actions
+            and task-state transitions.
+          </p>
+          <p class="mini" style="margin-top: 0.7rem;">
+            <strong>Violations.</strong> An attempt event $e_g$ occurs when one or more agents execute the action associated with task
+            $g$. With $s_c(e_g)$ the satisfaction score for requirement type $c$ and $E_c$ the evaluated attempt events:
+          </p>
+          $$v_c(e_g)=1-\min\{s_c(e_g),1\},\qquad \mathrm{Viol}_c=\frac{1}{|E_c|}\sum_{e_g\in E_c}v_c(e_g)$$
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- REPAIRING -->
+  <section class="section" id="repairing">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-title has-lead">Repairing</h2>
+      <p class="section-lead has-text-centered">
+        COOP<sup>2</sup>-Repair predicts requirement violations from committed plans and enables affected agents to communicate
+        and replan before execution.
+      </p>
+
+      <div class="columns is-vcentered">
+        <div class="column is-6">
+          <ol class="steps">
+            <li>Group agents by plan specifications.</li>
+            <li>Check each group against the task's requirements.</li>
+            <li>Open a repair channel for the affected group.</li>
+          </ol>
+          <p class="mini">
+            In the example, A1 and A2 initially plan to collect coal, but the feasibility check predicts an unmet dependency
+            requirement. The repair channel provides this information to the agents, who then communicate and revise their plans
+            to craft the required pickaxes.
+          </p>
+          <details class="technical-details formulation-details">
+            <summary>Repair flow formulation</summary>
+            <div class="technical-body">
+              <p class="mini">
+                <strong>Feasibility check.</strong> Using the current state and remaining plans captured in the interaction trace,
+                an estimator predicts requirement satisfaction $\widehat p^c_{g,t}$ and flags requirements with predicted
+                satisfaction below a threshold $\tau_c$ as the violation set:
+              </p>
+              $$\widehat{\mathcal{C}}^-_{g,t}=\{c\in\mathcal{C}_g:\widehat p^c_{g,t}&lt;\tau_c\}$$
+              <p class="mini">
+                <strong>Targeted repair.</strong> When $\widehat{\mathcal{C}}^-_{g,t}$ is nonempty, COOP<sup>2</sup>-Repair opens a
+                temporary communication channel for the affected group, providing the task and predicted violations as context.
+                Agents can exchange messages and revise their plans; other agents can also be contacted, interrupted, and added
+                to the channel.
+              </p>
+              <p class="mini" style="margin-top: 0.7rem;">
+                The current implementation uses lightweight, environment-specific heuristic estimators of requirement satisfaction.
+              </p>
+            </div>
+          </details>
+        </div>
+        <div class="column is-6">
+          <div class="figure">
+            <img src="figs/repair.png" alt="COOP2-Repair: a check predicts a dependency violation for two agents planning to collect coal; they are interrupted, exchange messages, and replan to craft a wood pickaxe"
+                 width="1364" height="932" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-vcentered" style="margin-top: 0.75rem;">
+        <div class="column is-5">
+          <div class="stack">
+            <div class="card rounded finding-card">
+              <div class="card-content">
+                <p class="title is-5">Repair improves task efficiency</p>
+                <p class="mini">
+                  With GPT-5.4-mini across two environments, three communication structures, and two team sizes, score per step
+                  increases in <strong>10 of 12</strong> configurations.
+                </p>
+              </div>
+            </div>
+            <div class="card rounded finding-card">
+              <div class="card-content">
+                <p class="title is-5">It helps most where failures are predictable</p>
+                <p class="mini">
+                  In MA-Crafter, dependency violations decrease in <strong>5 of 6</strong> settings, as missing tools and resources
+                  can be identified from the current state. Spatial and temporal violations show mixed changes, since future
+                  positions and action timing are harder to predict.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="column is-7">
+          <div class="figure">
+            <img src="figs/repair-case-study.png" alt="COOP2-Repair process trace with five repair rounds marked over the environment steps"
+                 width="2448" height="900" loading="lazy" />
+            <div class="cap">
+              <strong>Repair case study.</strong> A centralized 3-agent GPT-5.4-mini run; gold markers indicate repair rounds.
+              Before round 1, agents are still collecting wood; after it, some shift to craft tools and some to collect stone.
+              Before round 5, some agents shift away from collecting coal; after it, all return and the team collects the coal.
+            </div>
+          </div>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- METRICS -->
-  <section class="section" id="metrics">
+  <!-- ENVIRONMENTS -->
+  <section class="section hero is-light" id="environments">
     <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered section-title">How Does Cooperation Become Observable?</h2>
+      <h2 class="title is-3 has-text-centered section-title has-lead">Two evaluation environments</h2>
+      <p class="section-lead has-text-centered">
+        COOP<sup>2</sup> instantiates these requirements in two customizable environments. In both, agents aim to maximize the
+        score of completed tasks within a bounded episode. The animations show three agents in real time: each agent's view,
+        plan, action, interaction stage, and messages.
+      </p>
 
-      <div class="columns">
-        <div class="column">
-          <p class="mini" style="margin-bottom: 0.7rem;">
-            Once cooperative dynamics are described, we are no longer limited to final outcomes. We can observe how cooperation
-            progresses among LLM agents throughout the entire process and define <strong>metrics</strong> that quantify its different
-            aspects. No single metric captures cooperation in full; instead, we view it from complementary perspectives:
-          </p>
+      <h3 class="title is-4" style="margin-bottom: 0.9rem;">
+        MA-Crafter <span class="tagline">Cooperative resource collection and tool crafting</span>
+      </h3>
+      <div class="figure">
+        <img src="figs/tasks-ma-crafter.png" alt="Cooperative tasks in MA-Crafter: the world with three agents, an agent's bag and tools, the technology tree, and the task of collecting coal with its four requirements"
+             width="1807" height="777" loading="lazy" />
+        <div class="cap">
+          <strong>Cooperative tasks in MA-Crafter.</strong> From left to right: agents' bags contain resources and tools that determine
+          their capabilities, while <code>share</code> enables transfers; the technology tree shows prerequisites; and coal collection
+          illustrates customizable requirements that guard task progress.
         </div>
       </div>
 
-      <div class="evaluation-views" style="margin-top: 0.5rem;">
-          <div class="evaluation-view">
-            <p class="title is-6">What did the team achieve?</p>
-            <p class="mini">
-              Task score, episode length (number of environment steps), and score per step measure progress under both step limits and wall-clock (real-time) limits.
-            </p>
+      <div class="columns is-vcentered" style="margin-top: 0.75rem; margin-bottom: 2rem;">
+        <div class="column is-5">
+          <p class="mini">
+            Agents explore, collect resources, and craft tools through a technology tree. Advanced resources receive higher scores
+            because they require more prerequisites, stronger tools, and more valid participants.
+          </p>
+          <p class="mini" style="margin-top: 0.6rem;">
+            MA-Crafter is a multi-agent extension of Crafter (D. Hafner, <em>Benchmarking the Spectrum of Agent Capabilities</em>, ICLR 2022).
+          </p>
+          <details class="technical-details">
+            <summary>Tools for agents</summary>
+            <div class="technical-body" style="overflow-x: auto;">
+            <table style="width:100%; border-collapse: collapse; font-size: 0.73rem; line-height: 1.3;">
+              <thead>
+                <tr style="border-bottom: 1.5px solid rgba(0,0,0,0.12); text-align: left;">
+                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em; white-space: nowrap;">Action Concept</th>
+                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em;">Inputs</th>
+                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em;">Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>noop</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>steps</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Do nothing for <em>steps</em> steps.</td></tr>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>move</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>dir, steps</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Move left/right/up/down.</td></tr>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>collect</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>resource</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Collect; all qualifying agents receive it.</td></tr>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>craft</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>item</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Craft at a tool station; requires enough nearby agents to use <code>craft</code> simultaneously. Resources are consumed from the designated leader's inventory; all participating agents receive the crafted item.</td></tr>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>sleep</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);">-</td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Recover energy.</td></tr>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>place</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>object</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Place an object in the world.</td></tr>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>share</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>id, item, qty</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Transfer resources to another agent.</td></tr>
+                <tr style="background: rgba(0,0,0,0.015);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>navigate</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>target, id</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Move automatically to a target, stopping after 64 steps.</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </details>
+        </div>
+        <div class="column is-7">
+          <div class="figure">
+            <img src="coop2_data/macrafter_gpt_3agents_30steps_lv1_debate.gif" alt="MA-Crafter demo: three agents, each with its view, plan, action, stage, and messages"
+                 width="2100" height="1000" loading="lazy" />
           </div>
-          <div class="evaluation-view">
-            <p class="title is-6">How did cooperation unfold?</p>
-            <p class="mini">
-              Plans, messages, interruptions, waiting, replanning, and decision time reveal the coordination process and its cost.
-            </p>
-          </div>
-          <div class="evaluation-view">
-            <p class="title is-6">Why did progress succeed or fail?</p>
-            <p class="mini">
-              Constraint satisfaction and deficits (how far requirements are from being met) show which temporal, spatial, participation, or dependency requirements were met or missed during each task attempt.
-            </p>
-          </div>
+        </div>
       </div>
 
-      <div class="columns" style="margin-top: 1.25rem;">
-        <div class="column">
+      <h3 class="title is-4" style="margin-bottom: 0.9rem;">
+        CUBE <span class="tagline">Cooperative block pushing</span>
+      </h3>
+      <div class="columns">
+        <div class="column is-6">
           <div class="figure">
-            <img src="figs/process-trace-3agent.png" alt="COOP2 process traces for MA-Crafter with 3-agent teams" style="width:100%; display:block;" />
+            <img src="figs/tasks-cube.png" alt="Cooperative tasks in CUBE: a grid with three agents and three weighted blocks, an agent's capability and tools, and the task of pushing block B2 with its requirements"
+                 width="971" height="703" loading="lazy" />
             <div class="cap">
-              <strong>Cooperation over time.</strong> The record shows which task each agent pursues, which constraints are met, the total team score, and when each run ends across models and communication structures.
+              <strong>Cooperative tasks in CUBE.</strong> Left: agents push weighted blocks toward a goal, with agent capabilities and
+              tools. Right: an example task with participation, spatial, and temporal requirements guarding progress, alongside
+              customizable grid size, block weights, and positions.
+            </div>
+          </div>
+        </div>
+        <div class="column is-6">
+          <div class="figure">
+            <img src="coop2_data/CUBE_ds_3agents_30steps_lv1_debate_20260129_104617.gif" alt="CUBE demo: three agents, each with its view, plan, action, stage, and messages"
+                 width="2100" height="1000" loading="lazy" />
+          </div>
+          <p class="mini" style="margin-top: 0.9rem;">
+            Each available block side is a task: block weight determines the participation requirement, while spatial and
+            temporal requirements specify that agents must align on the same side and push in the same primitive step.
+          </p>
+          <details class="technical-details">
+            <summary>Tools for agents</summary>
+            <div class="technical-body" style="overflow-x: auto;">
+            <table style="width:100%; border-collapse: collapse; font-size: 0.73rem; line-height: 1.3;">
+              <thead>
+                <tr style="border-bottom: 1.5px solid rgba(0,0,0,0.12); text-align: left;">
+                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em; white-space: nowrap;">Action Concept</th>
+                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em;">Inputs</th>
+                  <th style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.45); font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em;">Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>move</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>dir, steps</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Move in direction for <em>steps</em> steps.</td></tr>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(0,0,0,0.015);"><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>wait</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>steps</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Idle for <em>steps</em> steps (STAY).</td></tr>
+                <tr><td style="padding: 0.15rem 0.35rem; white-space: nowrap;"><code>push</code></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.5);"><em>block, steps</em></td><td style="padding: 0.15rem 0.35rem; color: rgba(0,0,0,0.65);">Push; succeeds only if a sufficient number of agents align on the same face and their combined force meets or exceeds the (possibly chained) block weight, with a free destination cell.</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </details>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section" id="results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-title">Results and findings</h2>
+
+      <h3 class="title is-4" style="margin-bottom: 0.9rem;">Experiment settings</h3>
+      <div class="columns is-multiline is-mobile">
+        <div class="column is-3-desktop is-6-tablet is-6-mobile">
+          <div class="term">
+            <p class="name">3 communication structures</p>
+            <p class="mini">Individual, Centralized, Broadcast Chain</p>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet is-6-mobile">
+          <div class="term">
+            <p class="name">3 LLM backbones</p>
+            <p class="mini">GPT-5.4, GPT-5.4-mini, Llama-Scout</p>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet is-6-mobile">
+          <div class="term">
+            <p class="name">2 team sizes</p>
+            <p class="mini">3 agents and 6 agents</p>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet is-6-mobile">
+          <div class="term">
+            <p class="name">2 environments</p>
+            <p class="mini">MA-Crafter and CUBE</p>
+          </div>
+        </div>
+      </div>
+      <p class="mini has-text-centered" style="max-width: 820px; margin: 0.25rem auto 0;">
+        Five runs per setting. An episode ends when its environment-step or wall-clock budget is reached, so time spent
+        reasoning, communicating, waiting, or replanning reduces the remaining opportunity for task completion.
+      </p>
+
+      <div class="columns" style="margin-top: 1.25rem;">
+        <div class="column is-one-third">
+          <div class="figure fill portrait">
+            <img src="figs/structure-individual.png" alt="Individual: three agents with no messages; each reasons, waits, and executes its own plan"
+                 width="1280" height="1460" loading="lazy" />
+            <div class="cap">
+              <strong>Individual.</strong> Agents act independently and do not communicate with one another.
+            </div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="figure fill portrait">
+            <img src="figs/structure-centralized.png" alt="Centralized: a leader sends a message to two followers and receives their responses before all plans are committed"
+                 width="1280" height="1460" loading="lazy" />
+            <div class="cap">
+              <strong>Centralized.</strong> A leader coordinates workers: it broadcasts a message to all followers and waits for their responses.
+            </div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="figure fill portrait">
+            <img src="figs/structure-broadcast-chain.png" alt="Broadcast Chain: three agents speak in order, each sending its message to all agents after it"
+                 width="1280" height="1460" loading="lazy" />
+            <div class="cap">
+              <strong>Broadcast Chain.</strong> Agents communicate in a fixed order, broadcasting messages to all subsequent agents before committing plans.
             </div>
           </div>
         </div>
       </div>
 
-      <h3 class="title is-5 has-text-centered" style="margin: 1.75rem 0 0.25rem;">What Does the Evaluation Reveal?</h3>
-
-      <div class="columns is-multiline" style="margin-top: 1.25rem;">
-        <div class="column is-half">
+      <div class="columns" style="margin-top: 0.75rem;">
+        <div class="column is-one-third">
           <div class="card rounded finding-card">
             <div class="card-content">
-              <p class="title is-5">Stronger models progress better</p>
+              <p class="title is-5">Stronger models progress further</p>
               <p class="mini">
                 In 3-agent MA-Crafter runs without communication, GPT-5.4 scored 809.0: about <strong>5×</strong> GPT-5.4-mini
                 (146.8) and over <strong>25×</strong> Llama-Scout (30.4).
@@ -787,7 +1016,7 @@
             </div>
           </div>
         </div>
-        <div class="column is-half">
+        <div class="column is-one-third">
           <div class="card rounded finding-card">
             <div class="card-content">
               <p class="title is-5">More agents are not automatically better</p>
@@ -798,130 +1027,48 @@
             </div>
           </div>
         </div>
-        <div class="column is-half">
+        <div class="column is-one-third">
           <div class="card rounded finding-card">
             <div class="card-content">
               <p class="title is-5">Communication is not always cooperation</p>
               <p class="mini">
-                Centralized (leader-based) communication raised 6-agent GPT-5.4-mini score by about <strong>60%</strong>, from 86.8 to 141.8, but
+                Centralized communication raised 6-agent GPT-5.4-mini score by about <strong>60%</strong>, from 86.8 to 141.8, but
                 lowered 3-agent GPT-5.4 score by about <strong>67%</strong>, from 809.0 to 266.8.
               </p>
             </div>
           </div>
         </div>
-        <div class="column is-half">
-          <div class="card rounded finding-card">
-            <div class="card-content">
-              <p class="title is-5">Failures are constraint-specific</p>
-              <p class="mini">
-                Under 3-agent Centralized (leader-based) communication, the mean dependency-violation deficit fell from 0.57 with GPT-5.4-mini
-                to 0.11 with GPT-5.4. Spatial violations remained substantial at 0.36.
-              </p>
-            </div>
-          </div>
+      </div>
+
+      <div class="figure" style="margin-top: 1.25rem;">
+        <img src="figs/process-traces.png" alt="COOP2 process traces for MA-Crafter with 3-agent teams: three backbones in columns and three communication structures in rows"
+             width="3326" height="1663" loading="lazy" />
+        <div class="cap">
+          <strong>Cooperation over time.</strong> MA-Crafter with 3-agent teams, averaged over five runs. Columns compare backbones;
+          rows compare communication structures. Blue: the number of agents whose active plans target each resource or tool.
+          Black: cumulative team score. Red dashed: mean end of the episode. Top rows: observed spatial, temporal, and dependency
+          satisfaction for attempted collection actions.
         </div>
       </div>
 
-    </div>
-  </section>
-
-  <!-- REPAIR -->
-  <section class="section hero is-light" id="repair">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered section-title">What Becomes Possible Once We Can Describe Cooperation?</h2>
-
-      <div class="columns">
-        <div class="column">
-          <p class="mini" style="margin-bottom: 1rem;">
-            Once cooperation is explicitly formulated, it becomes a reusable foundation for downstream work: comparing systems,
-            designing process-level metrics, diagnosing failures, monitoring progress, learning from interaction, or guiding agent behavior.
-            Intervention is only one possible use. <strong>COOP<sup>2</sup>-Repair</strong> illustrates that possibility through a case study.
-          </p>
-        </div>
-      </div>
-
-      <div class="columns is-vcentered">
-        <div class="column is-5">
-          <h3 class="title is-5" style="margin-bottom: 0.6rem;">COOP<sup>2</sup>-Repair</h3>
-          <p class="mini" style="margin-bottom: 0.75rem;">
-            COOP<sup>2</sup>-Repair uses the formulation to define a general repair flow. It groups committed plans by intended task,
-            checks whether each group is likely to satisfy the relevant cooperation requirements, and can open a temporary
-            communication channel when failure is predicted.
-          </p>
-          <p class="mini" style="margin-bottom: 0.75rem;">
-            The case study demonstrates the potential of this use by redirecting agents from low-level collection toward tool crafting
-            and higher-value resources. Other domains and uses can build on the same formulation by defining how their constraints apply
-            and how those constraints are estimated.
-          </p>
-          <details class="technical-details formulation-details">
-            <summary>Repair flow formulation</summary>
-            <div class="technical-body">
-              <p class="mini" style="margin: 0 0 0.5rem;">
-                <strong>Feasibility check.</strong> Group committed plans by task:
-              </p>
-              $$\mathcal{I}_{g,t}=\{i\in I:\hat\rho_{\hat\pi_{i,t}}=g\},\quad \hat\Pi_{g,t}=\{\hat\pi_{i,t}\}_{i\in\mathcal{I}_{g,t}}$$
-              <p class="mini" style="margin: 0.5rem 0;">
-                Predict failing constraints:
-              </p>
-              $$\widehat{\mathcal{C}}^-_{g,t}=\{c\in\mathcal{C}_g:\widehat p^c_{g,t}<\tau_c\}$$
-              <p class="mini" style="margin: 0.5rem 0 0;">
-                Open a repair channel for the affected group and failure reason:
-              </p>
-              $$\mathcal{R}_{g,t}=\mathcal{I}_{g,t},\quad \mathrm{ctx}_{g,t}=(g,\mathcal{I}_{g,t},\widehat{\mathcal{C}}^-_{g,t})$$
-            </div>
-          </details>
-        </div>
-        <div class="column is-7">
-          <div class="figure">
-            <img src="figs/repair-case-study.png" alt="COOP2-Repair process trace" style="width:100%; display:block;" />
-            <div class="cap">
-              <strong>Repair case study.</strong> Gold markers indicate predicted constraint failures that trigger targeted repair rounds. In this run, the rounds coincide with a shift from low-level collection toward tool crafting and higher-value resources.
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- COMMUNICATION TOPOLOGIES -->
-  <section class="section hero is-light" id="topologies">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered section-title">How Does Communication Structure Shape Cooperation?</h2>
-
-      <div class="columns">
-        <div class="column">
+      <div class="columns" style="margin-top: 0.5rem;">
+        <div class="column is-one-third">
           <p class="mini">
-            COOP<sup>2</sup> records interaction independently of the communication structure, allowing the same aligned record to compare
-            how different communication rules shape cooperation, coordination cost, and task progress. The paper compares three structures.
+            <strong class="fail">GPT-5.4-mini struggles with dependency requirements.</strong> Under Centralized communication, the leader may
+            assign tasks that workers cannot yet execute, and dependency violations reach 0.57.
           </p>
         </div>
-      </div>
-
-      <div class="columns is-multiline" style="margin-top: 1rem;">
         <div class="column is-one-third">
-          <div class="figure">
-            <img src="figs/topology-individual.png" alt="Individual communication structure timeline" style="width:100%; display:block;" />
-            <div class="cap">
-              <strong>Individual.</strong> No communication; agents plan independently without waiting or sending messages.
-            </div>
-          </div>
+          <p class="mini">
+            <strong class="fail">Llama-Scout only plans for simple resources.</strong> Smaller models often spend their steps on immediately
+            available resources, especially wood, rather than progressing through the prerequisite chain.
+          </p>
         </div>
         <div class="column is-one-third">
-          <div class="figure">
-            <img src="figs/topology-centralized.png" alt="Centralized communication structure timeline" style="width:100%; display:block;" />
-            <div class="cap">
-              <strong>Centralized.</strong> A leader sends a message to all followers, waits for responses, then commits its own plan.
-            </div>
-          </div>
-        </div>
-        <div class="column is-one-third">
-          <div class="figure">
-            <img src="figs/topology-chain.png" alt="Broadcast Chain communication structure timeline" style="width:100%; display:block;" />
-            <div class="cap">
-              <strong>Broadcast Chain.</strong> Agents speak in a fixed order, sending each message to all later agents.
-            </div>
-          </div>
+          <p class="mini">
+            <strong class="fail">GPT-5.4 struggles with spatial requirements.</strong> It shifts from low-level resources toward tools and
+            higher-value resources, yet spatial violations reach 0.36 to 0.43 in 3-agent teams.
+          </p>
         </div>
       </div>
 
